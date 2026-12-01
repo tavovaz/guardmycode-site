@@ -793,8 +793,8 @@ Row Level Security: <span class="hit">OFF</span>
 // Stripe Payment Links. These are public checkout URLs (no keys, nothing secret).
 // Paste each link from Stripe here. While a link is empty, its button keeps the old behavior.
 const PAY_LINKS = {
-  report: "",   // US$290 one-time: full report + fix plan
-  monthly: ""   // US$490 per month: "We fix it", up to 3 projects
+  report: "https://buy.stripe.com/5kQ28ld6M8eS0B45x9ejK00",   // US$290 one-time: full report + fix plan
+  monthly: "https://buy.stripe.com/28EeV78Qwan097AbVxejK01"   // US$490 per month: "We fix it", up to 3 projects
 };
 document.querySelectorAll("[data-pay]").forEach(a => {
   const key = a.dataset.pay, url = PAY_LINKS[key] || "";
