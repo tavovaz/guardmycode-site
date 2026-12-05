@@ -825,6 +825,27 @@ fetch("https://api.github.com/repos/tavovaz/guardmycode-site/releases/latest").t
   document.getElementById("dl-meta").innerHTML =
     '<span class="es">Versión ' + ver + ' · ' + mb + 'Windows 10 y 11 · Gratis</span><span class="en">Version ' + ver + ' · ' + mb + 'Windows 10 and 11 · Free</span>';
 }).catch(() => {});
+// Sales chat assistant (ElevenLabs Agents widget). The agent ID is public: it is not a secret key.
+// The agent must be public with its Allowlist set to guardmycode.com (ElevenLabs > Security).
+// While the ID is empty, no chat is shown and nothing loads from ElevenLabs.
+const CHAT_AGENT_ID = "";
+if (/^agent_[A-Za-z0-9]+$/.test(CHAT_AGENT_ID)) {
+  let chat = null;
+  const mountChat = () => {
+    const lang = document.documentElement.lang === "en" ? "en" : "es";
+    if (chat && chat.getAttribute("override-language") === lang) return;
+    if (chat) chat.remove();
+    chat = document.createElement("elevenlabs-convai");
+    chat.setAttribute("agent-id", CHAT_AGENT_ID);
+    chat.setAttribute("override-language", lang);
+    document.body.appendChild(chat);
+  };
+  mountChat();
+  new MutationObserver(mountChat).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  const s = document.createElement("script");
+  s.src = "https://unpkg.com/@elevenlabs/convai-widget-embed"; s.async = true;
+  document.body.appendChild(s);
+}
 </script>
 </body>
 </html>
