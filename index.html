@@ -378,13 +378,13 @@ Row Level Security: <span class="hit">OFF</span>
         </article>
 
         <article class="finding">
-          <span class="chip c-high"><span class="es">Alta</span><span class="en">High</span></span>
-          <h3><span class="es">Paquetes que la IA inventó</span><span class="en">Packages the AI made up</span></h3>
+          <span class="chip c-crit"><span class="es">Crítica</span><span class="en">Critical</span></span>
+          <h3><span class="es">Librerías falsas o maliciosas</span><span class="en">Fake or malicious libraries</span></h3>
 <pre class="snip">$ npm install <span class="hit">react-pdf-invoice-gen</span>
 <span class="dim"># no existe en el registro oficial;
 # un atacante puede publicarlo</span></pre>
-          <p class="why"><span class="es">La IA a veces recomienda librerías que no existen. Si alguien las registra con código malicioso, se instalan solas.</span><span class="en">AI sometimes suggests libraries that don't exist. If someone registers them with malicious code, they install themselves.</span></p>
-          <p class="fix"><b><span class="es">Cómo lo dejamos:</span><span class="en">How we leave it:</span></b> <span class="es">cada dependencia verificada contra npm y PyPI.</span><span class="en">every dependency checked against npm and PyPI.</span></p>
+          <p class="why"><span class="es">La IA a veces recomienda librerías que no existen o con un nombre casi igual al de una famosa. Los atacantes las publican con código que roba llaves y datos en cuanto se instala: es el "troyano" de los programadores.</span><span class="en">AI sometimes suggests libraries that don't exist or whose name is one letter off a famous one. Attackers publish them with code that steals keys and data the moment it is installed: the developers' trojan.</span></p>
+          <p class="fix"><b><span class="es">Cómo lo dejamos:</span><span class="en">How we leave it:</span></b> <span class="es">cada librería verificada contra npm y PyPI y contra la lista de malware conocido, y revisamos los comandos que corren al instalarse.</span><span class="en">every library checked against npm, PyPI and the known-malware list, and we review the commands that run on install.</span></p>
         </article>
 
         <article class="finding">
@@ -485,6 +485,7 @@ Row Level Security: <span class="hit">OFF</span>
             <li><span class="es">Búsqueda de proyectos en las computadoras del equipo, con señales de uso de IA</span><span class="en">Project discovery on team computers, with AI-usage signals</span></li>
             <li><span class="es">Llaves, contraseñas y datos expuestos, incluido el historial</span><span class="en">Keys, passwords and exposed data, including history</span></li>
             <li><span class="es">Bases de datos, reglas de acceso y configuración de las herramientas de IA</span><span class="en">Databases, access rules and AI tool settings</span></li>
+            <li><span class="es">Librerías con fallas conocidas, falsas o maliciosas (malware)</span><span class="en">Libraries with known flaws, fake or malicious (malware)</span></li>
           </ul>
           <p class="out"><span class="label"><span class="es">Recibes</span><span class="en">You get</span></span><span class="es">Reporte con calificación A–F, en español o inglés, para dirección y para el equipo técnico.</span><span class="en">A report graded A–F, in English or Spanish, for leadership and for the technical team.</span></p>
         </div>
