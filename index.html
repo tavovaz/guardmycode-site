@@ -610,6 +610,7 @@ Row Level Security: <span class="hit">OFF</span>
         <div>
           <h2><span class="es">Tú decides cuánto hacemos</span><span class="en">You choose how much we do</span></h2>
           <p><span class="es">El diagnóstico es gratis. Después, el reporte completo para que tu equipo corrija, o una cuota mensual con la que nosotros corregimos y lo mantenemos así: tú solo apruebas los cambios.</span><span class="en">The assessment is free. Then, the full report so your team can fix it, or a monthly fee where we fix it and keep it fixed: you just approve the changes.</span></p>
+          <p><span class="es">Una herramienta de escaneo te da una lista de pendientes. Nosotros te entregamos los arreglos hechos.</span><span class="en">A scanning tool gives you a to-do list. We hand you the fixes, done.</span></p>
         </div>
       </div>
       <div class="plans">
@@ -642,7 +643,7 @@ Row Level Security: <span class="hit">OFF</span>
         <div class="plan feature">
           <p class="label"><span class="es">Paso 3 · Lo corregimos · hasta 3 proyectos</span><span class="en">Step 3 · We fix it · up to 3 projects</span></p>
           <p class="price"><span class="es">US$490 <small>al mes</small></span><span class="en">US$490 <small>per month</small></span></p>
-          <p><span class="es">Nosotros corregimos y lo mantenemos así.</span><span class="en">We fix it and keep it fixed.</span></p>
+          <p><span class="es">Nosotros corregimos y lo mantenemos así. Mínimo 3 meses; después cancelas cuando quieras.</span><span class="en">We fix it and keep it fixed. 3-month minimum; after that, cancel anytime.</span></p>
           <ul>
             <li><span class="es">Corrección completa incluida</span><span class="en">Full fix included</span></li>
             <li><span class="es">Rotación de llaves y contraseñas</span><span class="en">Key and password rotation</span></li>
@@ -652,11 +653,13 @@ Row Level Security: <span class="hit">OFF</span>
             <li><span class="es">Reglas para las herramientas de IA de todo el equipo</span><span class="en">AI tool rules for the whole team</span></li>
             <li><span class="es">Atención prioritaria</span><span class="en">Priority support</span></li>
           </ul>
+          <p class="credit"><span class="es">O paga el año por adelantado: US$4,900 (2 meses gratis).</span><span class="en">Or pay the year up front: US$4,900 (2 months free).</span></p>
           <a class="btn btn-primary" data-pay="monthly" href="#contacto"><span class="es">Empezar</span><span class="en">Get started</span></a>
-          <p class="pay-note" data-pay-note="monthly" hidden><span class="es">Pago con tarjeta mediante Stripe. Al contratar aceptas el compromiso de 12 meses. ¿Ya pagaste el reporte? Usa tu código de descuento.</span><span class="en">Card payment through Stripe. By subscribing you accept the 12-month commitment. Already bought the report? Use your discount code.</span></p>
+          <a class="btn btn-ghost" data-pay="annual" href="#contacto" hidden><span class="es">Pagar el año · US$4,900</span><span class="en">Pay yearly · US$4,900</span></a>
+          <p class="pay-note" data-pay-note="monthly" hidden><span class="es">Pago con tarjeta mediante Stripe. El plan mensual tiene un mínimo de 3 meses. ¿Ya pagaste el reporte? Usa tu código de descuento.</span><span class="en">Card payment through Stripe. The monthly plan has a 3-month minimum. Already bought the report? Use your discount code.</span></p>
         </div>
       </div>
-      <p class="fine"><span class="es">El plan mensual tiene compromiso de 12 meses. La corrección inicial va incluida, sin costo de instalación. ¿Más de 3 proyectos? Cotizamos a la medida. Precios en dólares estadounidenses, antes de IVA.</span><span class="en">The monthly plan has a 12-month commitment. The initial fix is included, with no setup fee. More than 3 projects? We quote a custom plan. For US firms under the FTC Safeguards Rule (tax preparers, lenders, dealers), our reports help document your security program.</span></p>
+      <p class="fine"><span class="es">El plan mensual tiene un mínimo de 3 meses, o puedes pagar el año por adelantado con 2 meses gratis. La corrección inicial va incluida, sin costo de instalación. ¿Más de 3 proyectos? Cotizamos a la medida. Precios en dólares estadounidenses, antes de IVA.</span><span class="en">The monthly plan has a 3-month minimum, or pay the year up front and get 2 months free. The initial fix is included, with no setup fee. More than 3 projects? We quote a custom plan. For US firms under the FTC Safeguards Rule (tax preparers, lenders, dealers), our reports help document your security program.</span></p>
     </div>
   </section>
 
@@ -691,6 +694,10 @@ Row Level Security: <span class="hit">OFF</span>
         <details>
           <summary><span class="es">¿Mi código sale de la empresa?</span><span class="en">Does my code leave the company?</span></summary>
           <p><span class="es">Con la app para Windows, la revisión corre en tu computadora y solo compartes el reporte. Con GitHub, el acceso es de solo lectura y lo puedes quitar cuando quieras.</span><span class="en">With the Windows app, the review runs on your computer and you only share the report. With GitHub, access is read-only and you can revoke it anytime.</span></p>
+        </details>
+        <details>
+          <summary><span class="es">¿En qué se diferencia de una herramienta de escaneo?</span><span class="en">How is this different from a scanning tool?</span></summary>
+          <p><span class="es">Las herramientas de escaneo encuentran problemas y tu equipo tiene que entenderlos y corregirlos. Nosotros hacemos la corrección por ti, te la mandamos para que la apruebes y revisamos que no vuelva a pasar. Además, la revisión corre en tu computadora y todo está en español e inglés, con precio fijo por proyecto y no por programador.</span><span class="en">Scanning tools find problems and your team has to understand and fix them. We do the fix for you, send it for your approval and check that it doesn't come back. The review also runs on your computer, everything is in English and Spanish, and the price is fixed per project, not per developer.</span></p>
         </details>
         <details>
           <summary><span class="es">¿Qué herramientas de IA cubren?</span><span class="en">Which AI tools do you cover?</span></summary>
@@ -803,7 +810,8 @@ Row Level Security: <span class="hit">OFF</span>
 // Paste each link from Stripe here. While a link is empty, its button keeps the old behavior.
 const PAY_LINKS = {
   report: "https://buy.stripe.com/5kQ28ld6M8eS0B45x9ejK00",   // US$290 one-time: full report + fix plan
-  monthly: "https://buy.stripe.com/28EeV78Qwan097AbVxejK01"   // US$490 per month: "We fix it", up to 3 projects
+  monthly: "https://buy.stripe.com/28EeV78Qwan097AbVxejK01",  // US$490 per month: "We fix it", up to 3 projects, 3-month minimum
+  annual: ""   // US$4,900 per year paid up front (2 months free). Button stays hidden until a link is pasted.
 };
 document.querySelectorAll("[data-pay]").forEach(a => {
   const key = a.dataset.pay, url = PAY_LINKS[key] || "";
