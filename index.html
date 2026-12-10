@@ -228,6 +228,8 @@ footer{padding-block:36px;color:var(--muted);font-size:.92rem;display:flex;flex-
 .mini span{min-width:44px;text-align:center;border-radius:6px;padding:4px 6px;color:#fff;font:800 1.05rem var(--font-display);font-variant-numeric:tabular-nums}
 .mini .z{background:var(--soft);color:var(--muted)}
 .mini-key{font-size:.88rem;color:var(--muted);line-height:1.4}
+.case + .case{margin-top:20px}
+.case-link{margin-top:14px;display:inline-block;font-weight:700}
 .samples{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media (max-width:900px){.samples{grid-template-columns:1fr}}
 .sample{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -406,7 +408,7 @@ Row Level Security: <span class="hit">OFF</span>
         <p class="label"><span class="es">02 · Ejemplos</span><span class="en">02 · Examples</span></p>
         <div>
           <h2><span class="es">Resultados reales, no promesas</span><span class="en">Real results, not promises</span></h2>
-          <p><span class="es">Un caso de un cliente real y los reportes tal como los entrega GuardMyCode.</span><span class="en">A real client case and the reports exactly as GuardMyCode delivers them.</span></p>
+          <p><span class="es">Casos de clientes reales y los reportes tal como los entrega GuardMyCode.</span><span class="en">Real client cases and the reports exactly as GuardMyCode delivers them.</span></p>
         </div>
       </div>
 
@@ -439,6 +441,36 @@ Row Level Security: <span class="hit">OFF</span>
         </div>
       </article>
 
+      <article class="case">
+        <div class="case-text">
+          <p class="label"><span class="es">Caso real · Revisión de una computadora de desarrollo</span><span class="en">Real case · Full development computer review</span></p>
+          <h3><span class="es">De D a B en una mañana, sin romper nada</span><span class="en">From D to B in one morning, without breaking anything</span></h3>
+          <ul>
+            <li><span class="es"><b>7 sistemas hechos con IA</b>, 1,469 archivos y 143,229 líneas revisadas.</span><span class="en"><b>7 systems built with AI</b>, 1,469 files and 143,229 lines reviewed.</span></li>
+            <li><span class="es"><b>Cero malware:</b> 1,121 librerías verificadas, ninguna maliciosa ni haciéndose pasar por otra.</span><span class="en"><b>Zero malware:</b> 1,121 libraries checked, none malicious or impersonating another.</span></li>
+            <li><span class="es"><b>Cada alerta revisada:</b> las llaves de ejemplo se marcan (nunca se ocultan) y lo real se corrigió el mismo día: 8 librerías con fallas, incluida una que dejaba a un archivo comprimido escribir fuera de su carpeta.</span><span class="en"><b>Every alert checked:</b> sample keys get tagged (never hidden) and the real issues were fixed the same day: 8 flawed libraries, including one that let a zip file write outside its folder.</span></li>
+          </ul>
+          <a class="case-link es" href="ejemplos/caso-real-servicios-ES.pdf" target="_blank" rel="noopener">Ver el caso completo (PDF) →</a><a class="case-link en" href="ejemplos/case-study-services-EN.pdf" target="_blank" rel="noopener">Read the full case (PDF) →</a>
+        </div>
+        <div class="case-grades">
+          <div class="case-row">
+            <span class="g" style="background:var(--g-d)">D</span>
+            <div>
+              <p class="label"><span class="es">Antes</span><span class="en">Before</span></p>
+              <div class="mini"><span class="t-crit">1</span><span class="t-high">37</span><span class="t-med">11</span><span class="t-low">31</span></div>
+            </div>
+          </div>
+          <div class="case-row">
+            <span class="g" style="background:var(--g-b)">B</span>
+            <div>
+              <p class="label"><span class="es">Después, mismo día</span><span class="en">After, same day</span></p>
+              <div class="mini"><span class="z">0</span><span class="z">0</span><span class="t-med">1</span><span class="t-low">30</span></div>
+            </div>
+          </div>
+          <p class="mini-key"><span class="es">Críticos · Altos · Medios · Bajos. El medio que queda es interno de una librería de Excel; su “arreglo” la rompería.</span><span class="en">Critical · High · Medium · Low. The remaining medium is inside an Excel library; its “fix” would break it.</span></p>
+        </div>
+      </article>
+
       <h3 class="pillar-head"><span class="es">Así se ve el reporte</span><span class="en">What the report looks like</span></h3>
       <div class="samples">
         <figure class="sample">
@@ -462,7 +494,7 @@ Row Level Security: <span class="hit">OFF</span>
         <span class="es"><a href="ejemplos/1-diagnostico-inicial-ejemplo.pdf" target="_blank" rel="noopener">Diagnóstico gratis</a><a href="ejemplos/2-diagnostico-extendido-ejemplo.pdf" target="_blank" rel="noopener">Reporte completo</a><a href="ejemplos/3-plan-de-correccion-ejemplo.pdf" target="_blank" rel="noopener">Plan de corrección</a></span>
         <span class="en"><a href="ejemplos/1-free-assessment-example.pdf" target="_blank" rel="noopener">Free assessment</a><a href="ejemplos/2-full-report-example.pdf" target="_blank" rel="noopener">Full report</a><a href="ejemplos/3-fix-plan-example.pdf" target="_blank" rel="noopener">Fix plan</a></span>
       </div>
-      <p class="fine"><span class="es">Los reportes de ejemplo son de un proyecto de prueba (una tienda en línea) con datos y llaves ficticios. El caso real se muestra sin nombre para proteger al cliente.</span><span class="en">The sample reports come from a test project (an online store) with fictitious data and keys. The real case is shown without a name to protect the client.</span></p>
+      <p class="fine"><span class="es">Los reportes de ejemplo son de un proyecto de prueba (una tienda en línea) con datos y llaves ficticios. Los casos reales se muestran sin nombre para proteger al cliente.</span><span class="en">The sample reports come from a test project (an online store) with fictitious data and keys. Real cases are shown without a name to protect the client.</span></p>
     </div>
   </section>
 
