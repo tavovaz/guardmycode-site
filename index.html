@@ -183,7 +183,7 @@ pre.snip .hit{color:var(--code-hit);font-weight:600}
 @media (max-width:900px){.plans{grid-template-columns:1fr}}
 .plan{border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--surface);display:flex;flex-direction:column;gap:14px;min-width:0}
 .plan.feature{border:2px solid var(--accent)}
-.plan .price{font:800 2rem/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.plan .price{font:800 2rem/1.1 var(--font-display);font-variant-numeric:proportional-nums}
 .plan .price small{display:block;margin-top:4px;font:600 .95rem var(--font-body);color:var(--muted)}
 .plan ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.98rem}
 .plan .btn{margin-top:auto;justify-content:center}
@@ -646,7 +646,7 @@ Row Level Security: <span class="hit">OFF</span>
         <p class="label"><span class="es">06 · Precios</span><span class="en">06 · Pricing</span></p>
         <div>
           <h2><span class="es">Tú decides cuánto hacemos</span><span class="en">You choose how much we do</span></h2>
-          <p><span class="es">El diagnóstico es gratis. Después, el reporte completo para que tu equipo corrija, o una cuota mensual con la que nosotros corregimos y lo mantenemos así: tú solo apruebas los cambios.</span><span class="en">The assessment is free. Then, the full report so your team can fix it, or a monthly fee where we fix it and keep it fixed: you just approve the changes.</span></p>
+          <p><span class="es">El diagnóstico es gratis. Después, el reporte completo para que tu equipo corrija, o una suscripción con la que nosotros corregimos y lo mantenemos así: tú solo apruebas los cambios.</span><span class="en">The assessment is free. Then, the full report so your team can fix it, or a subscription where we fix it and keep it fixed: you just approve the changes.</span></p>
           <p><span class="es">Una herramienta de escaneo te da una lista de pendientes. Nosotros te entregamos los arreglos hechos.</span><span class="en">A scanning tool gives you a to-do list. We hand you the fixes, done.</span></p>
         </div>
       </div>
@@ -663,24 +663,25 @@ Row Level Security: <span class="hit">OFF</span>
           <a class="btn btn-ghost" href="#descargar"><span class="es">Descargar gratis</span><span class="en">Download free</span></a>
         </div>
         <div class="plan">
-          <p class="label"><span class="es">Paso 2 · Reporte y plan</span><span class="en">Step 2 · Report and plan</span></p>
-          <p class="price"><span class="es">US$290 <small>pago único</small></span><span class="en">US$290 <small>one-time</small></span></p>
-          <p><span class="es">Para corregir con tu propio equipo. Es una revisión de un día: no incluye corregir ni revisar cambios nuevos.</span><span class="en">To fix it with your own team. It is a one-day review: it does not include fixing or checking new changes.</span></p>
+          <p class="label"><span class="es">Paso 2 · Reporte y plan · hasta 3 proyectos</span><span class="en">Step 2 · Report and plan · up to 3 projects</span></p>
+          <p class="price"><span class="es">US$349 <small>cada 3 meses</small></span><span class="en">US$349 <small>every 3 months</small></span></p>
+          <p><span class="es">Para corregir con tu propio equipo. Cada trimestre recibes el reporte completo y el plan al día. No incluye que nosotros corrijamos. Cancelas cuando quieras.</span><span class="en">To fix it with your own team. Every quarter you get the full report and an up-to-date plan. Fixing by us is not included. Cancel anytime.</span></p>
           <ul>
             <li><span class="es">Todos los hallazgos, con archivo y línea</span><span class="en">Every finding, with file and line</span></li>
             <li><span class="es">Plan de corrección por urgencia</span><span class="en">Fix plan by urgency</span></li>
             <li><span class="es">Quién lo hace y cuánto tarda</span><span class="en">Who does it and how long it takes</span></li>
             <li><span class="es">Se abre en la app, sin volver a revisar</span><span class="en">Unlocked in the app, no rescan needed</span></li>
+            <li><span class="es">Vuelve a revisar cuantas veces quieras en el trimestre</span><span class="en">Rescan as often as you like during the quarter</span></li>
           </ul>
-          <p class="credit"><span class="es">Si contratas el plan mensual en los siguientes 30 días, te descontamos los US$290 del primer mes.</span><span class="en">Sign up for the monthly plan within 30 days and we credit the US$290 to your first month.</span></p>
-          <a class="btn btn-primary" data-pay="report" href="#ejemplos" hidden><span class="es">Pagar US$290</span><span class="en">Pay US$290</span></a>
+          <p class="credit"><span class="es">¿Quieres que lo corrijamos nosotros? Si pasas a Lo corregimos en los 30 días siguientes a tu último pago, te descontamos esos US$349 del primer pago.</span><span class="en">Want us to fix it? Move up to We fix it within 30 days of your last payment and we credit that US$349 to your first payment.</span></p>
+          <a class="btn btn-primary" data-pay="report" href="#contacto"><span class="es">Contratar · US$349 cada 3 meses</span><span class="en">Subscribe · US$349 every 3 months</span></a>
           <a class="btn btn-ghost" href="#ejemplos"><span class="es">Ver un ejemplo</span><span class="en">See an example</span></a>
-          <p class="pay-note" data-pay-note="report" hidden><span class="es">Al pagar te pedimos el nombre de tu empresa y los ID de proyecto (P-XXXXXXXX) que aparecen en tu diagnóstico gratis. Te enviamos tu código de desbloqueo por correo.</span><span class="en">At checkout we ask for your company name and the project IDs (P-XXXXXXXX) shown in your free assessment. We email you your unlock code.</span></p>
+          <p class="pay-note" data-pay-note="report" hidden><span class="es">Al pagar te pedimos el nombre de tu empresa y los ID de proyecto (P-XXXXXXXX) que aparecen en tu diagnóstico gratis. Te enviamos por correo tu código de desbloqueo, válido por el trimestre, y uno nuevo con cada pago.</span><span class="en">At checkout we ask for your company name and the project IDs (P-XXXXXXXX) shown in your free assessment. We email you your unlock code, valid for the quarter, and a new one with each payment.</span></p>
         </div>
         <div class="plan feature">
           <p class="label"><span class="es">Paso 3 · Lo corregimos · hasta 3 proyectos</span><span class="en">Step 3 · We fix it · up to 3 projects</span></p>
-          <p class="price"><span class="es">US$490 <small>al mes</small></span><span class="en">US$490 <small>per month</small></span></p>
-          <p><span class="es">Nosotros corregimos y lo mantenemos así. Mínimo 3 meses; después cancelas cuando quieras.</span><span class="en">We fix it and keep it fixed. 3-month minimum; after that, cancel anytime.</span></p>
+          <p class="price"><span class="es">US$1,470 <small>cada 3 meses</small></span><span class="en">US$1,470 <small>every 3 months</small></span></p>
+          <p><span class="es">Equivale a US$490 al mes. Nosotros corregimos y lo mantenemos así. Cancelas cuando quieras al terminar cada trimestre.</span><span class="en">That's US$490 a month. We fix it and keep it fixed. Cancel anytime at the end of each quarter.</span></p>
           <ul>
             <li><span class="es">Corrección completa incluida</span><span class="en">Full fix included</span></li>
             <li><span class="es">Rotación de llaves y contraseñas</span><span class="en">Key and password rotation</span></li>
@@ -691,13 +692,13 @@ Row Level Security: <span class="hit">OFF</span>
             <li><span class="es">Reglas para las herramientas de IA de todo el equipo</span><span class="en">AI tool rules for the whole team</span></li>
             <li><span class="es">Atención prioritaria</span><span class="en">Priority support</span></li>
           </ul>
-          <p class="credit"><span class="es">O paga el año por adelantado: US$4,900 (2 meses gratis).</span><span class="en">Or pay the year up front: US$4,900 (2 months free).</span></p>
-          <a class="btn btn-primary" data-pay="monthly" href="#contacto"><span class="es">Empezar</span><span class="en">Get started</span></a>
-          <a class="btn btn-ghost" data-pay="annual" href="#contacto" hidden><span class="es">Pagar el año · US$4,900</span><span class="en">Pay yearly · US$4,900</span></a>
-          <p class="pay-note" data-pay-note="monthly" hidden><span class="es">Pago con tarjeta mediante Stripe. El plan mensual tiene un mínimo de 3 meses. ¿Ya pagaste el reporte? Usa tu código de descuento.</span><span class="en">Card payment through Stripe. The monthly plan has a 3-month minimum. Already bought the report? Use your discount code.</span></p>
+          <p class="credit"><span class="es">O contrata el año: US$4,700, con 20% de descuento (unos US$392 al mes).</span><span class="en">Or go yearly: US$4,700, 20% off (about US$392 a month).</span></p>
+          <a class="btn btn-primary" data-pay="quarterly" href="#contacto"><span class="es">Empezar</span><span class="en">Get started</span></a>
+          <a class="btn btn-ghost" data-pay="annual" href="#contacto" hidden><span class="es">Pagar el año · US$4,700</span><span class="en">Pay yearly · US$4,700</span></a>
+          <p class="pay-note" data-pay-note="quarterly" hidden><span class="es">Pago con tarjeta mediante Stripe, cada 3 meses o anual. ¿Vienes del plan de US$349? Usa tu código de descuento.</span><span class="en">Card payment through Stripe, every 3 months or yearly. Coming from the US$349 plan? Use your discount code.</span></p>
         </div>
       </div>
-      <p class="fine"><span class="es">El plan mensual tiene un mínimo de 3 meses, o puedes pagar el año por adelantado con 2 meses gratis. La corrección inicial va incluida, sin costo de instalación. ¿Más de 3 proyectos? Cotizamos a la medida. Precios en dólares estadounidenses, antes de IVA.</span><span class="en">The monthly plan has a 3-month minimum, or pay the year up front and get 2 months free. The initial fix is included, with no setup fee. More than 3 projects? We quote a custom plan. For US firms under the FTC Safeguards Rule (tax preparers, lenders, dealers), our reports help document your security program.</span></p>
+      <p class="fine"><span class="es">El reporte y plan se cobra cada 3 meses (US$349) y lo cancelas cuando quieras. La suscripción Lo corregimos se cobra cada 3 meses (US$1,470) o por año con 20% de descuento (US$4,700). La corrección inicial va incluida, sin costo de instalación. ¿Más de 3 proyectos? Cotizamos a la medida. Precios en dólares estadounidenses, antes de IVA.</span><span class="en">Report and plan is billed every 3 months (US$349) and you can cancel anytime. The We fix it subscription is billed every 3 months (US$1,470) or yearly at 20% off (US$4,700). The initial fix is included, with no setup fee. More than 3 projects? We quote a custom plan. For US firms under the FTC Safeguards Rule (tax preparers, lenders, dealers), our reports help document your security program.</span></p>
     </div>
   </section>
 
@@ -847,15 +848,15 @@ Row Level Security: <span class="hit">OFF</span>
 // Stripe Payment Links. These are public checkout URLs (no keys, nothing secret).
 // Paste each link from Stripe here. While a link is empty, its button keeps the old behavior.
 const PAY_LINKS = {
-  report: "https://buy.stripe.com/5kQ28ld6M8eS0B45x9ejK00",   // US$290 one-time: full report + fix plan
-  monthly: "https://buy.stripe.com/28EeV78Qwan097AbVxejK01",  // US$490 per month: "We fix it", up to 3 projects, 3-month minimum
-  annual: ""   // US$4,900 per year paid up front (2 months free). Button stays hidden until a link is pasted.
+  report: "",     // US$349 every 3 months: full report + fix plan, no fixes. The old US$290 one-time link was retired. Until the new link is pasted the button goes to #contacto.
+  quarterly: "",  // US$1,470 every 3 months ("We fix it", up to 3 projects). Until a link is pasted the button goes to #contacto.
+  annual: ""      // US$4,700 per year (20% off). Button stays hidden until a link is pasted.
 };
 document.querySelectorAll("[data-pay]").forEach(a => {
   const key = a.dataset.pay, url = PAY_LINKS[key] || "";
   if (!/^https:\/\/buy\.stripe\.com\//.test(url)) return;
   a.href = url; a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
-  if (key === "monthly") {
+  if (key === "quarterly") {
     a.querySelector(".es").textContent = "Contratar";
     a.querySelector(".en").textContent = "Subscribe";
   }
