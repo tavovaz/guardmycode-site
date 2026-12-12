@@ -878,7 +878,7 @@ fetch("https://api.github.com/repos/tavovaz/guardmycode-site/releases/latest").t
 // Sales chat assistant (ElevenLabs Agents widget). The agent ID is public: it is not a secret key.
 // The agent must be public with its Allowlist set to guardmycode.com (ElevenLabs > Security).
 // While the ID is empty, no chat is shown and nothing loads from ElevenLabs.
-const CHAT_AGENT_ID = "";
+const CHAT_AGENT_ID = "agent_2301m9nzhn9sehq8dtmfknkbyvw0"; // "GuardMyCode Ventas"
 if (/^agent_[A-Za-z0-9]+$/.test(CHAT_AGENT_ID)) {
   let chat = null;
   const mountChat = () => {
@@ -888,6 +888,9 @@ if (/^agent_[A-Za-z0-9]+$/.test(CHAT_AGENT_ID)) {
     chat = document.createElement("elevenlabs-convai");
     chat.setAttribute("agent-id", CHAT_AGENT_ID);
     chat.setAttribute("override-language", lang);
+    // The agent's prompt needs all of these; unknown ones go as "desconocido" or the agent may not start.
+    chat.setAttribute("dynamic-variables", JSON.stringify({ lang: lang, source: "sitio", stage: "visitor",
+      lead_name: "desconocido", lead_company: "desconocido", industry: "desconocido", company_size: "desconocido" }));
     document.body.appendChild(chat);
   };
   mountChat();
