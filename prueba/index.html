@@ -445,7 +445,7 @@ footer a{color:inherit}
    PAY_LINKS      Stripe Payment Links, same as the main site. Empty: main buttons open WhatsApp, yearly buttons hide. */
 const LEADS_URL = "https://script.google.com/macros/s/AKfycbxls02LLDI-cUiZXMkarQV6LqUVMODW21Z3HNKiDmrcdIrgFoYjrKfniVppZ5Qzqr8R/exec";
 const CALLS_ON = false;
-const CHAT_AGENT_ID = "";
+const CHAT_AGENT_ID = "agent_2301m9nzhn9sehq8dtmfknkbyvw0";
 const META_PIXEL_ID = "";
 const PAY_LINKS = {
   report: "https://buy.stripe.com/6oU9AN7Ms7aOerU6BdejK02",
@@ -543,8 +543,10 @@ const WHATSAPP = "526444545047";
   let chat = null;
   const agentOn = /^agent_[A-Za-z0-9]+$/.test(CHAT_AGENT_ID);
   function mountChat(){
-    const vars = Object.assign({ lang: isEn() ? "en" : "es", source: "landing-prueba", stage: lead ? "signed_up" : "visitor" },
-      lead ? { lead_name: lead.name, lead_company: lead.company, industry: lead.industry, company_size: lead.size } : {});
+    const u = v => (v && String(v).trim()) || "desconocido";
+    const vars = { lang: isEn() ? "en" : "es", source: "landing-prueba", stage: lead ? "signed_up" : "visitor",
+      lead_name: u(lead && lead.name), lead_company: u(lead && lead.company),
+      industry: u(lead && lead.industry), company_size: u(lead && lead.size) };
     if (chat) chat.remove();
     chat = document.createElement("elevenlabs-convai");
     chat.setAttribute("agent-id", CHAT_AGENT_ID);
