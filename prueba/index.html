@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Prueba gratis: descubre en 10 minutos qué dejó expuesto la IA en el código de tu empresa. Calificación A–F y asistente de IA que te explica los resultados.">
+<meta name="description" content="Prueba gratis: descubre en 10 minutos qué dejó expuesto la IA en el código de tu empresa. Calificación A–F y tu código no sale de tu computadora.">
 <meta property="og:title" content="GuardMyCode · Prueba gratis">
 <meta property="og:description" content="¿Qué dejó expuesto la IA en tu código? Descúbrelo gratis en 10 minutos. Tu código no sale de tu computadora.">
 <meta property="og:image" content="https://guardmycode.com/icon-256.png">
@@ -205,8 +205,8 @@ footer a{color:inherit}
       <span class="en">What did AI leave exposed in your code? <em>Find out free in 10 minutes.</em></span>
     </h1>
     <p class="lede">
-      <span class="es">Regístrate, descarga GuardMyCode y recibe la calificación A–F de los proyectos que tu equipo hizo con IA. Nuestro asistente de IA te explica los resultados y te ayuda a decidir el siguiente paso, por chat, por voz o por teléfono.</span>
-      <span class="en">Sign up, download GuardMyCode and get an A–F grade for the projects your team built with AI. Our AI assistant explains the results and helps you choose the next step, by chat, voice or phone.</span>
+      <span class="es">Regístrate, descarga GuardMyCode y recibe la calificación A–F de los proyectos que tu equipo hizo con IA.<span data-agent> Nuestro asistente de IA te explica los resultados y te ayuda a decidir el siguiente paso.</span><span data-no-agent> Si tienes dudas, te las resolvemos por WhatsApp.</span></span>
+      <span class="en">Sign up, download GuardMyCode and get an A–F grade for the projects your team built with AI.<span data-agent> Our AI assistant explains the results and helps you choose the next step.</span><span data-no-agent> Questions? We answer them on WhatsApp.</span></span>
     </p>
     <div class="cta-row">
       <a class="btn btn-primary btn-big" href="#registro"><span class="es">Empezar mi prueba gratis</span><span class="en">Start my free trial</span></a>
@@ -217,7 +217,8 @@ footer a{color:inherit}
     <ol class="path">
       <li><span class="n">01</span><b><span class="es">Regístrate en 30 segundos</span><span class="en">Sign up in 30 seconds</span></b><span><span class="es">Nombre, empresa, correo y WhatsApp.</span><span class="en">Name, company, email and WhatsApp.</span></span></li>
       <li><span class="n">02</span><b><span class="es">Corre la prueba en tu PC</span><span class="en">Run the trial on your PC</span></b><span><span class="es">Un archivo, sin instalar. Revisa tus proyectos ahí mismo.</span><span class="en">One file, nothing to install. It checks your projects right there.</span></span></li>
-      <li><span class="n">03</span><b><span class="es">La IA te lo explica</span><span class="en">The AI explains it</span></b><span><span class="es">Qué significa tu calificación y qué plan te conviene.</span><span class="en">What your grade means and which plan fits you.</span></span></li>
+      <li data-no-agent><span class="n">03</span><b><span class="es">Recibe tu calificación</span><span class="en">Get your grade</span></b><span><span class="es">De la A a la F, y qué hacer primero.</span><span class="en">From A to F, and what to fix first.</span></span></li>
+      <li data-agent><span class="n">03</span><b><span class="es">La IA te lo explica</span><span class="en">The AI explains it</span></b><span><span class="es">Qué significa tu calificación y qué plan te conviene.</span><span class="en">What your grade means and which plan fits you.</span></span></li>
     </ol>
   </div>
 
@@ -265,7 +266,7 @@ footer a{color:inherit}
       <div class="sec-title" style="text-align:center;margin-inline:auto">
         <p class="label"><span class="es">Prueba gratis</span><span class="en">Free trial</span></p>
         <h2><span class="es">Regístrate y descarga tu prueba</span><span class="en">Sign up and download your trial</span></h2>
-        <p><span class="es">Te mandamos el enlace y, si quieres, nuestro asistente de IA te llama para explicarte cómo funciona.</span><span class="en">We send you the link and, if you like, our AI assistant calls you to explain how it works.</span></p>
+        <p><span class="es">Recibes la descarga al instante<span data-call> y, si quieres, un agente te llama para explicarte cómo funciona</span>.</span><span class="en">You get the download right away<span data-call> and, if you like, an agent calls you to explain how it works</span>.</span></p>
       </div>
 
       <form class="apply" id="signup" novalidate>
@@ -328,7 +329,7 @@ footer a{color:inherit}
     </div>
   </section>
 
-  <section class="block" id="asistente">
+  <section class="block" id="asistente" data-agent>
     <div class="wrap">
       <div class="sec-title">
         <p class="label"><span class="es">Asistente de IA</span><span class="en">AI assistant</span></p>
@@ -399,7 +400,7 @@ footer a{color:inherit}
           <summary><span class="es">¿Van a ver o copiar mi código?</span><span class="en">Will you see or copy my code?</span></summary>
           <p><span class="es">No. La revisión corre en tu computadora y tu código no sale de ahí. Nunca guardamos tu código ni lo usamos para entrenar IA.</span><span class="en">No. The review runs on your computer and your code stays there. We never keep your code or use it to train AI.</span></p>
         </details>
-        <details>
+        <details data-agent>
           <summary><span class="es">¿El asistente es una persona?</span><span class="en">Is the assistant a person?</span></summary>
           <p><span class="es">Es un asistente de inteligencia artificial y siempre te lo dice. Para llamadas con una persona, contratos o facturas, te pasa con nuestro equipo.</span><span class="en">It's an artificial intelligence assistant and it always says so. For calls with a person, contracts or invoices, it hands you over to our team.</span></p>
         </details>
@@ -499,6 +500,11 @@ const WHATSAPP = "526444545047";
   // ---- Sign-up ----
   const form = $("signup"), err = $("err");
   if (LEADS_URL && CALLS_ON) $("call-opt").hidden = false;
+  // Show assistant / call promises only once they really work.
+  const agentReady = /^agent_[A-Za-z0-9]+$/.test(CHAT_AGENT_ID);
+  document.querySelectorAll("[data-agent]").forEach(el => el.hidden = !agentReady);
+  document.querySelectorAll("[data-no-agent]").forEach(el => el.hidden = agentReady);
+  document.querySelectorAll("[data-call]").forEach(el => el.hidden = !(LEADS_URL && CALLS_ON));
   const v = n => (form.elements[n] && form.elements[n].value || "").trim();
   function phoneE164(){
     const digits = v("phone").replace(/[^\d]/g, "");
