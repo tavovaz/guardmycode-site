@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Prueba gratis: descubre en 10 minutos qué dejó expuesto la IA en el código de tu empresa. Calificación A–F y asistente de IA que te explica los resultados.">
+<meta property="og:title" content="GuardMyCode · Prueba gratis">
+<meta property="og:description" content="¿Qué dejó expuesto la IA en tu código? Descúbrelo gratis en 10 minutos. Tu código no sale de tu computadora.">
+<meta property="og:image" content="https://guardmycode.com/icon-256.png">
+<link rel="canonical" href="https://guardmycode.com/prueba/">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="icon" href="../icon-256.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="../icon-256.png">
+<title>GuardMyCode · Prueba gratis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Ad landing page, no navigation menu. Two goals: sign up and run the free trial, or buy a plan directly.
+   Structure: promise + 3 steps -> "is this you?" -> proof -> sign-up (then download) -> AI assistant -> plans -> FAQ. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#132030; --muted:#566476; --line:#d8dfe7; --soft:#e9eef4;
+  --accent:#4338ca; --accent-ink:#3730a3; --on-accent:#ffffff; --ok:#1a7f37;
+  --sev-crit:#b42318; --sev-high:#d9480f; --sev-med:#b07d00; --sev-low:#2f6fb5;
+  --g-a:#1a7f37; --g-b:#4d8b1f; --g-d:#d9480f;
+  --font-display:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;
+  --font-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --step-0:1.0625rem; --step-1:1.25rem; --step-2:1.6rem; --step-3:clamp(1.9rem,3.6vw,2.6rem); --step-4:clamp(2.2rem,5.2vw,3.7rem);
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0c131b; --surface:#131d28; --ink:#e5ecf3; --muted:#9aa9b9; --line:#243243; --soft:#1a2633;
+  --accent:#a5b4fc; --accent-ink:#c7d2fe; --on-accent:#0c131b; --ok:#4ade80; --sev-low:#4f8fd6; color-scheme:dark}}
+:root:not([data-lang="en"]) .en, :root[data-lang="en"] .es{display:none!important}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.12;text-wrap:balance;margin:0;letter-spacing:-.015em}
+p{margin:0}
+a{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.label{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:1.4rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;margin-right:auto}
+.lang{flex:none;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang button{border:0;background:none;color:var(--muted);font:600 .82rem var(--font-mono);padding:6px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;padding:13px 22px;font-weight:700;font-size:1.02rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--font-body)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.btn-ghost:hover{border-color:var(--muted)}
+.btn-big{font-size:1.12rem;padding:16px 28px}
+.nav .btn{padding:9px 16px;font-size:.94rem;white-space:nowrap}
+@media (max-width:520px){.nav .btn{display:none}.brand{font-size:1.2rem}}
+
+/* Hero */
+.hero{padding-block:clamp(40px,7vw,84px) clamp(32px,5vw,56px);text-align:center}
+.hero h1{font-size:var(--step-4);font-weight:800;max-width:17em;margin:14px auto 0}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:var(--step-1);color:var(--muted);max-width:36em;margin:20px auto 0}
+.hero .btn-big{margin-top:30px}
+.hero .under{margin-top:12px;color:var(--muted);font-size:.95rem}
+.path{list-style:none;margin:40px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:880px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;text-align:left}
+.path li{padding:18px 20px;display:grid;gap:4px;min-width:0}
+.path li + li{border-left:1px solid var(--line)}
+.path b{font-family:var(--font-display);font-size:1.08rem}
+.path span{color:var(--muted);font-size:.95rem}
+.path .n{font:800 .82rem var(--font-mono);color:var(--accent)}
+@media (max-width:760px){.path{grid-template-columns:1fr}.path li + li{border-left:0;border-top:1px solid var(--line)}}
+
+.apply,section.block{scroll-margin-top:80px}
+section.block{padding-block:clamp(48px,7vw,84px);border-top:1px solid var(--line)}
+.sec-title{max-width:40em;margin-bottom:32px}
+.sec-title h2{font-size:var(--step-3);font-weight:800;margin-top:10px}
+.sec-title p{color:var(--muted);font-size:var(--step-1);margin-top:12px}
+.center{text-align:center;margin-inline:auto}
+
+/* Is this you? */
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:760px){.checks{grid-template-columns:1fr}}
+.checks li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.checks svg{margin-top:3px}
+.not-for{margin-top:22px;color:var(--muted);font-size:.98rem;max-width:52em}
+
+/* Proof */
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media (max-width:860px){.cases{grid-template-columns:1fr}}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:14px;min-width:0}
+.case h3{font-size:1.3rem}
+.case p{color:var(--muted)}
+.flip{display:flex;align-items:center;gap:12px}
+.flip .g{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 1.8rem var(--font-display)}
+.flip .arrow{font:700 1.3rem var(--font-mono);color:var(--muted)}
+.flip small{color:var(--muted);font-size:.9rem;line-height:1.3}
+.fine{margin-top:16px;color:var(--muted);font-size:.9rem}
+
+/* Call agenda */
+.agenda{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.agenda > div{padding:24px;display:grid;gap:8px;align-content:start;min-width:0}
+.agenda > div + div{border-left:1px solid var(--line)}
+.agenda .t{font:700 .82rem var(--font-mono);color:var(--accent)}
+.agenda h3{font-size:1.22rem}
+.agenda p{color:var(--muted);font-size:.98rem}
+@media (max-width:820px){.agenda{grid-template-columns:1fr}.agenda > div + div{border-left:0;border-top:1px solid var(--line)}}
+.promise{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:22px 26px}
+.promise h3{font-size:1.25rem;color:var(--bg)}
+.promise p{opacity:.82;margin-top:4px}
+@media (max-width:600px){.promise{grid-template-columns:1fr}}
+
+/* Application */
+.apply{max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -26px rgba(10,30,60,.35);overflow:hidden}
+.apply-head{padding:18px 24px;border-bottom:1px solid var(--line);background:var(--soft);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;flex:1 1 160px;max-width:260px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
+.apply-body{padding:24px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-family:var(--font-display);font-weight:800;font-size:var(--step-2);line-height:1.2;padding:0;margin-bottom:6px}
+.hint{color:var(--muted);margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;font-weight:600;background:var(--surface)}
+.opt:hover{border-color:var(--muted)}
+.opt input{accent-color:var(--accent);width:18px;height:18px;flex:none}
+.opt:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:700;font-size:.98rem}
+.field input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;width:100%}
+.field input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.err{color:var(--sev-crit);font-weight:600;font-size:.95rem;margin-top:10px}
+.privacy{color:var(--muted);font-size:.88rem;margin-top:14px}
+.result h3{font-size:var(--step-2);font-weight:800}
+.result p{color:var(--muted);margin-top:10px}
+.result .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.cal{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.cal iframe{display:block;width:100%;height:640px;border:0}
+.ok{display:inline-flex;align-items:center;gap:8px;font:700 .82rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
+
+/* FAQ */
+.faq{display:grid;gap:10px;max-width:820px;margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:4px 18px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:1.05rem}
+.faq details p{color:var(--muted);padding-bottom:14px}
+
+.final{background:var(--ink);color:var(--bg);border-radius:18px;padding:clamp(28px,5vw,52px);text-align:center}
+.final h2{font-size:var(--step-3);font-weight:800}
+.final p{opacity:.82;margin:14px auto 0;max-width:34em;font-size:var(--step-1)}
+.final .btn{margin-top:26px}
+.final .btn-primary{background:var(--bg);color:var(--ink)}
+footer{padding-block:32px;color:var(--muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.cta-row .btn-big{margin-top:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.field select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;width:100%}
+.phone{display:flex;gap:8px}
+.phone select{width:auto;flex:none}
+.phone input{flex:1;min-width:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#call-opt{margin-top:4px;font-weight:600}
+.howto{margin:16px 0 0;padding-left:1.2em;display:grid;gap:8px;color:var(--muted)}
+.howto b{color:var(--ink)}
+.call-note{margin-top:14px;font-weight:700;color:var(--ok)}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:900px}
+@media (max-width:760px){.plans{grid-template-columns:1fr}}
+.plan{border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--surface);display:flex;flex-direction:column;gap:12px;min-width:0}
+.plan.feature{border:2px solid var(--accent)}
+.plan .price{font:800 2rem/1.1 var(--font-display)}
+.plan .price small{display:block;margin-top:4px;font:600 .95rem var(--font-body);color:var(--muted)}
+.plan ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.98rem}
+.plan .btn:first-of-type{margin-top:auto}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="../" aria-label="GuardMyCode">
+      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" aria-hidden="true" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="16" fill="#4338ca"/><circle cx="30" cy="27" r="10" fill="none" stroke="#ffffff" stroke-width="6"/><path d="M40 17v19c0 8-5 12-11 12-4 0-7-1.5-9-4" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="14" r="11" fill="#22b573" stroke="#4338ca" stroke-width="3"/><path d="M45 14l3.5 3.5 6.5-7" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      guardmycode
+    </a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" id="lang-es" aria-pressed="true">ES</button>
+      <button type="button" id="lang-en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn btn-primary" href="#registro"><span class="es">Prueba gratis</span><span class="en">Free trial</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="label"><span class="es">Prueba gratis · Windows · tu código no sale de tu computadora</span><span class="en">Free trial · Windows · your code never leaves your computer</span></p>
+    <h1>
+      <span class="es">¿Qué dejó expuesto la IA en tu código? <em>Descúbrelo gratis en 10 minutos.</em></span>
+      <span class="en">What did AI leave exposed in your code? <em>Find out free in 10 minutes.</em></span>
+    </h1>
+    <p class="lede">
+      <span class="es">Regístrate, descarga GuardMyCode y recibe la calificación A–F de los proyectos que tu equipo hizo con IA. Nuestro asistente de IA te explica los resultados y te ayuda a decidir el siguiente paso, por chat, por voz o por teléfono.</span>
+      <span class="en">Sign up, download GuardMyCode and get an A–F grade for the projects your team built with AI. Our AI assistant explains the results and helps you choose the next step, by chat, voice or phone.</span>
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-big" href="#registro"><span class="es">Empezar mi prueba gratis</span><span class="en">Start my free trial</span></a>
+      <a class="btn btn-ghost btn-big" href="#planes"><span class="es">Ver planes y comprar</span><span class="en">See plans and buy</span></a>
+    </div>
+    <p class="under"><span class="es">Sin tarjeta. Si ya sabes lo que necesitas, compra directo el plan trimestral o anual.</span><span class="en">No card needed. If you already know what you need, buy the quarterly or yearly plan directly.</span></p>
+
+    <ol class="path">
+      <li><span class="n">01</span><b><span class="es">Regístrate en 30 segundos</span><span class="en">Sign up in 30 seconds</span></b><span><span class="es">Nombre, empresa, correo y WhatsApp.</span><span class="en">Name, company, email and WhatsApp.</span></span></li>
+      <li><span class="n">02</span><b><span class="es">Corre la prueba en tu PC</span><span class="en">Run the trial on your PC</span></b><span><span class="es">Un archivo, sin instalar. Revisa tus proyectos ahí mismo.</span><span class="en">One file, nothing to install. It checks your projects right there.</span></span></li>
+      <li><span class="n">03</span><b><span class="es">La IA te lo explica</span><span class="en">The AI explains it</span></b><span><span class="es">Qué significa tu calificación y qué plan te conviene.</span><span class="en">What your grade means and which plan fits you.</span></span></li>
+    </ol>
+  </div>
+
+  <section class="block" id="para-quien">
+    <div class="wrap">
+      <div class="sec-title">
+        <p class="label"><span class="es">¿Es para ti?</span><span class="en">Is this for you?</span></p>
+        <h2><span class="es">Si te suena alguna de estas, haz la prueba hoy</span><span class="en">If any of these sounds familiar, run the trial today</span></h2>
+      </div>
+      <ul class="checks">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--accent)"/><path d="m7 12.5 3.2 3.2L17 9" stroke="var(--on-accent)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="es">Alguien de tu equipo hizo una app o automatización con ChatGPT, Cursor, Lovable o similar, y ya la usan clientes o empleados.</span><span class="en">Someone on your team built an app or automation with ChatGPT, Cursor, Lovable or similar, and customers or staff already use it.</span></span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--accent)"/><path d="m7 12.5 3.2 3.2L17 9" stroke="var(--on-accent)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="es">No sabes si dentro del código hay llaves de OpenAI, Stripe o de la base de datos que cualquiera podría usar.</span><span class="en">You don't know whether the code holds OpenAI, Stripe or database keys that anyone could use.</span></span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--accent)"/><path d="m7 12.5 3.2 3.2L17 9" stroke="var(--on-accent)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="es">Un cliente, socio o auditor te preguntó cómo proteges sus datos y no tienes un documento que mostrar.</span><span class="en">A client, partner or auditor asked how you protect their data and you have nothing to show.</span></span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--accent)"/><path d="m7 12.5 3.2 3.2L17 9" stroke="var(--on-accent)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="es">Un freelancer o practicante programó con IA, entregó y nadie revisó lo que dejó.</span><span class="en">A freelancer or intern coded with AI, delivered, and nobody checked what they left behind.</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="resultados">
+    <div class="wrap">
+      <div class="sec-title">
+        <p class="label"><span class="es">Resultados reales</span><span class="en">Real results</span></p>
+        <h2><span class="es">Lo que encuentra la prueba, y cómo queda después</span><span class="en">What the trial finds, and how it looks after</span></h2>
+      </div>
+      <div class="cases">
+        <article class="case">
+          <p class="label"><span class="es">Empresa de servicios · 3 sistemas en producción</span><span class="en">Services company · 3 systems in production</span></p>
+          <div class="flip"><span class="g" style="background:var(--g-d)">D</span><span class="arrow">→</span><span class="g" style="background:var(--g-a)">A</span><small><span class="es">2 críticos y 14 altos,<br>a cero</span><span class="en">2 critical and 14 high,<br>down to zero</span></small></div>
+          <h3><span class="es">Sin detener la operación</span><span class="en">Without stopping operations</span></h3>
+          <p><span class="es">Librerías actualizadas, conexión a la base de datos verificada y un respaldo viejo con contraseñas eliminado. El cliente aprobó cada cambio.</span><span class="en">Libraries updated, database connection verified and an old backup holding passwords removed. The client approved every change.</span></p>
+        </article>
+        <article class="case">
+          <p class="label"><span class="es">Computadora de desarrollo · 7 sistemas hechos con IA</span><span class="en">Development computer · 7 AI-built systems</span></p>
+          <div class="flip"><span class="g" style="background:var(--g-d)">D</span><span class="arrow">→</span><span class="g" style="background:var(--g-b)">B</span><small><span class="es">1 crítico y 37 altos,<br>a cero el mismo día</span><span class="en">1 critical and 37 high,<br>down to zero same day</span></small></div>
+          <h3><span class="es">En una mañana, sin romper nada</span><span class="en">In one morning, nothing broken</span></h3>
+          <p><span class="es">143,229 líneas y 1,121 librerías revisadas. Cero malware; 8 librerías con fallas corregidas.</span><span class="en">143,229 lines and 1,121 libraries checked. Zero malware; 8 flawed libraries fixed.</span></p>
+        </article>
+      </div>
+      <p class="fine"><span class="es">Casos reales mostrados sin nombre para proteger al cliente. <a href="../#ejemplos">Ver los reportes de ejemplo</a>.</span><span class="en">Real cases shown without a name to protect the client. <a href="../#ejemplos">See the sample reports</a>.</span></p>
+    </div>
+  </section>
+
+  <section class="block" id="registro">
+    <div class="wrap">
+      <div class="sec-title" style="text-align:center;margin-inline:auto">
+        <p class="label"><span class="es">Prueba gratis</span><span class="en">Free trial</span></p>
+        <h2><span class="es">Regístrate y descarga tu prueba</span><span class="en">Sign up and download your trial</span></h2>
+        <p><span class="es">Te mandamos el enlace y, si quieres, nuestro asistente de IA te llama para explicarte cómo funciona.</span><span class="en">We send you the link and, if you like, our AI assistant calls you to explain how it works.</span></p>
+      </div>
+
+      <form class="apply" id="signup" novalidate>
+        <div class="apply-body" id="form-body">
+          <div class="two">
+            <div class="field"><label for="f-name"><span class="es">Nombre</span><span class="en">Name</span></label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-company"><span class="es">Empresa</span><span class="en">Company</span></label><input id="f-company" name="company" autocomplete="organization" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="f-email"><span class="es">Correo de trabajo</span><span class="en">Work email</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-phone"><span class="es">WhatsApp / celular</span><span class="en">WhatsApp / mobile</span></label>
+              <div class="phone"><select name="cc" id="f-cc" aria-label="Código de país / Country code"><option value="52">MX +52</option><option value="1">US/CA +1</option><option value="other">+ …</option></select><input id="f-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" required></div>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="f-industry"><span class="es">¿A qué se dedica tu empresa?</span><span class="en">What does your company do?</span></label>
+              <select id="f-industry" name="industry" required>
+                <option value=""></option>
+                <option value="accounting" data-es="Despacho contable o fiscal" data-en="Accounting or tax firm"></option>
+                <option value="health" data-es="Clínica o consultorio" data-en="Clinic or medical practice"></option>
+                <option value="logistics" data-es="Logística y transporte" data-en="Logistics and transport"></option>
+                <option value="retail" data-es="Comercio, distribución o e-commerce" data-en="Retail, distribution or e-commerce"></option>
+                <option value="software" data-es="Agencia o software" data-en="Agency or software"></option>
+                <option value="other" data-es="Otro" data-en="Other"></option>
+              </select>
+            </div>
+            <div class="field"><label for="f-size"><span class="es">Tamaño de la empresa</span><span class="en">Company size</span></label>
+              <select id="f-size" name="size" required>
+                <option value=""></option>
+                <option value="1-10" data-es="1–10 personas" data-en="1–10 people"></option>
+                <option value="11-50" data-es="11–50 personas" data-en="11–50 people"></option>
+                <option value="51-200" data-es="51–200 personas" data-en="51–200 people"></option>
+                <option value="200+" data-es="Más de 200" data-en="More than 200"></option>
+              </select>
+            </div>
+          </div>
+          <label class="opt" id="call-opt" hidden><input type="checkbox" name="call" id="f-call"><span><span class="es">Quiero que el asistente de IA me llame para explicarme cómo funciona</span><span class="en">I'd like the AI assistant to call me and explain how it works</span></span></label>
+          <input type="text" name="website" id="f-website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <p class="err" id="err" hidden role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-big" id="go" style="width:100%;margin-top:16px"><span class="es">Descargar mi prueba gratis</span><span class="en">Download my free trial</span></button>
+          <p class="privacy"><span class="es">Nunca te pedimos tu código, llaves ni contraseñas. Tus datos no se comparten con nadie.</span><span class="en">We never ask for your code, keys or passwords. Your details are not shared with anyone.</span></p>
+        </div>
+
+        <div class="apply-body result" id="done" hidden>
+          <span class="ok">✓ <span class="es">Registro listo</span><span class="en">You're signed up</span></span>
+          <h3 style="margin-top:8px"><span class="es">Descarga y corre tu prueba</span><span class="en">Download and run your trial</span></h3>
+          <ol class="howto">
+            <li><span class="es">Descarga el archivo (Windows 10 u 11). No necesita instalación.</span><span class="en">Download the file (Windows 10 or 11). Nothing to install.</span></li>
+            <li><span class="es">Si Windows muestra "Windows protegió su PC", elige <b>Más información</b> y <b>Ejecutar de todas formas</b>.</span><span class="en">If Windows shows "Windows protected your PC", choose <b>More info</b>, then <b>Run anyway</b>.</span></li>
+            <li><span class="es">Agrega tus carpetas o usa "Buscar proyectos", escribe el nombre de tu empresa y dale Revisar.</span><span class="en">Add your folders or use "Find projects", type your company name and click Review.</span></li>
+          </ol>
+          <p class="call-note" id="call-note" hidden><span class="es">📞 El asistente te llamará en unos minutos al número que dejaste.</span><span class="en">📞 The assistant will call you in a few minutes at the number you gave.</span></p>
+          <div class="actions">
+            <a class="btn btn-primary btn-big" id="dl" href="https://github.com/tavovaz/guardmycode-site/releases/latest/download/GuardMyCode.exe"><span class="es">Descargar para Windows</span><span class="en">Download for Windows</span></a>
+            <button type="button" class="btn btn-ghost btn-big" data-open-chat hidden><span class="es">Preguntarle al asistente</span><span class="en">Ask the assistant</span></button>
+          </div>
+          <p class="privacy"><span class="es">¿Tu código está en GitHub y no en una PC con Windows? <a id="wa-github" target="_blank" rel="noopener" href="https://wa.me/526444545047">Escríbenos</a> y lo revisamos con acceso de solo lectura.</span><span class="en">Is your code on GitHub rather than a Windows PC? <a id="wa-github-en" target="_blank" rel="noopener" href="https://wa.me/526444545047">Message us</a> and we'll review it with read-only access.</span></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="block" id="asistente">
+    <div class="wrap">
+      <div class="sec-title">
+        <p class="label"><span class="es">Asistente de IA</span><span class="en">AI assistant</span></p>
+        <h2><span class="es">Dudas a cualquier hora, en tu idioma</span><span class="en">Answers any time, in your language</span></h2>
+        <p><span class="es">Nuestro asistente conoce el producto, los planes y cómo leer tu reporte. Si algo necesita una persona, te pasa con nosotros.</span><span class="en">Our assistant knows the product, the plans and how to read your report. If something needs a person, it hands you over to us.</span></p>
+      </div>
+      <div class="agenda">
+        <div><span class="t"><span class="es">Antes</span><span class="en">Before</span></span><h3><span class="es">Cómo funciona</span><span class="en">How it works</span></h3><p><span class="es">Qué revisa, por qué tu código no sale de tu computadora y qué necesitas para correr la prueba.</span><span class="en">What it checks, why your code never leaves your computer and what you need to run the trial.</span></p></div>
+        <div><span class="t"><span class="es">Durante</span><span class="en">During</span></span><h3><span class="es">Qué significa tu calificación</span><span class="en">What your grade means</span></h3><p><span class="es">Te explica en palabras de negocio qué tan urgente es lo que salió y qué podría pasar si se queda así.</span><span class="en">It explains in business terms how urgent the findings are and what could happen if they stay.</span></p></div>
+        <div><span class="t"><span class="es">Después</span><span class="en">After</span></span><h3><span class="es">Qué plan te conviene</span><span class="en">Which plan fits</span></h3><p><span class="es">Si tu equipo puede corregirlo con el reporte y plan, o si conviene que lo corrijamos nosotros.</span><span class="en">Whether your team can fix it with the report and plan, or whether it's better that we fix it.</span></p></div>
+      </div>
+      <div class="actions" style="margin-top:20px">
+        <button type="button" class="btn btn-primary" data-open-chat hidden><span class="es">Hablar con el asistente</span><span class="en">Talk to the assistant</span></button>
+        <a class="btn btn-ghost" href="https://wa.me/526444545047" target="_blank" rel="noopener"><span class="es">Prefiero WhatsApp</span><span class="en">I prefer WhatsApp</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="planes">
+    <div class="wrap">
+      <div class="sec-title">
+        <p class="label"><span class="es">Planes</span><span class="en">Plans</span></p>
+        <h2><span class="es">¿Ya sabes lo que necesitas? Compra directo</span><span class="en">Already know what you need? Buy directly</span></h2>
+        <p><span class="es">Precios en dólares, hasta 3 proyectos. Cancelas cuando quieras al terminar el periodo.</span><span class="en">Prices in US dollars, up to 3 projects. Cancel anytime at the end of the period.</span></p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <p class="label"><span class="es">Reporte y plan</span><span class="en">Report and plan</span></p>
+          <p class="price">US$349 <small><span class="es">cada 3 meses</span><span class="en">every 3 months</span></small></p>
+          <p><span class="es">Para corregir con tu propio equipo.</span><span class="en">To fix it with your own team.</span></p>
+          <ul>
+            <li><span class="es">Todos los hallazgos, con archivo y línea</span><span class="en">Every finding, with file and line</span></li>
+            <li><span class="es">Plan de corrección por urgencia</span><span class="en">Fix plan by urgency</span></li>
+            <li><span class="es">Revisa cuantas veces quieras en el trimestre</span><span class="en">Rescan as often as you like during the quarter</span></li>
+          </ul>
+          <a class="btn btn-primary" data-pay="report" data-fallback="wa" href="#"><span class="es">Comprar · US$349 cada 3 meses</span><span class="en">Buy · US$349 every 3 months</span></a>
+          <a class="btn btn-ghost" data-pay="reportAnnual" data-fallback="hide" href="#"><span class="es">Pagar el año · US$1,120 (20% menos)</span><span class="en">Pay yearly · US$1,120 (20% off)</span></a>
+        </div>
+        <div class="plan feature">
+          <p class="label"><span class="es">Lo corregimos</span><span class="en">We fix it</span></p>
+          <p class="price">US$1,470 <small><span class="es">cada 3 meses (US$490 al mes)</span><span class="en">every 3 months (US$490 a month)</span></small></p>
+          <p><span class="es">Nosotros corregimos y lo mantenemos así. Tú solo apruebas los cambios.</span><span class="en">We fix it and keep it fixed. You just approve the changes.</span></p>
+          <ul>
+            <li><span class="es">Corrección completa y rotación de llaves</span><span class="en">Full fix and key rotation</span></li>
+            <li><span class="es">Revisión en cada cambio y alertas</span><span class="en">A check on every change, plus alerts</span></li>
+            <li><span class="es">Revisión humana de login y permisos cada trimestre</span><span class="en">Quarterly human review of login and permissions</span></li>
+          </ul>
+          <a class="btn btn-primary" data-pay="quarterly" data-fallback="wa" href="#"><span class="es">Contratar · US$1,470 cada 3 meses</span><span class="en">Subscribe · US$1,470 every 3 months</span></a>
+          <a class="btn btn-ghost" data-pay="annual" data-fallback="hide" href="#"><span class="es">Pagar el año · US$4,700 (20% menos)</span><span class="en">Pay yearly · US$4,700 (20% off)</span></a>
+        </div>
+      </div>
+      <p class="fine"><span class="es">Al pagar el reporte y plan te pedimos el nombre de tu empresa y los ID de proyecto (P-XXXXXXXX) de tu prueba gratis; por eso conviene correr la prueba primero. ¿Más de 3 proyectos? Cotizamos a la medida. Precios antes de IVA.</span><span class="en">When you buy the report and plan we ask for your company name and the project IDs (P-XXXXXXXX) from your free trial, so it's best to run the trial first. More than 3 projects? We quote a custom plan.</span></p>
+    </div>
+  </section>
+
+  <section class="block" id="preguntas">
+    <div class="wrap">
+      <div class="sec-title" style="text-align:center;margin-inline:auto">
+        <p class="label"><span class="es">Preguntas</span><span class="en">Questions</span></p>
+        <h2><span class="es">Antes de empezar</span><span class="en">Before you start</span></h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary><span class="es">¿Qué incluye la prueba gratis?</span><span class="en">What's in the free trial?</span></summary>
+          <p><span class="es">La calificación A–F de cada proyecto, cuántos problemas hay por nivel de riesgo y de qué tipo son los urgentes, en PDF. El archivo y la línea exacta de cada problema, y el plan para corregirlo, vienen en los planes de pago.</span><span class="en">An A–F grade per project, how many problems there are at each risk level and what kind the urgent ones are, as a PDF. The exact file and line of each problem, and the plan to fix it, come with the paid plans.</span></p>
+        </details>
+        <details>
+          <summary><span class="es">¿Van a ver o copiar mi código?</span><span class="en">Will you see or copy my code?</span></summary>
+          <p><span class="es">No. La revisión corre en tu computadora y tu código no sale de ahí. Nunca guardamos tu código ni lo usamos para entrenar IA.</span><span class="en">No. The review runs on your computer and your code stays there. We never keep your code or use it to train AI.</span></p>
+        </details>
+        <details>
+          <summary><span class="es">¿El asistente es una persona?</span><span class="en">Is the assistant a person?</span></summary>
+          <p><span class="es">Es un asistente de inteligencia artificial y siempre te lo dice. Para llamadas con una persona, contratos o facturas, te pasa con nuestro equipo.</span><span class="en">It's an artificial intelligence assistant and it always says so. For calls with a person, contracts or invoices, it hands you over to our team.</span></p>
+        </details>
+        <details>
+          <summary><span class="es">¿Puedo comprar sin hacer la prueba?</span><span class="en">Can I buy without the trial?</span></summary>
+          <p><span class="es">Sí. El plan Lo corregimos no la necesita. Para el reporte y plan, la prueba te da los ID de proyecto que pide el pago; si no los tienes, te ayudamos por WhatsApp.</span><span class="en">Yes. The We fix it plan doesn't need it. For the report and plan, the trial gives you the project IDs the checkout asks for; if you don't have them, we help you on WhatsApp.</span></p>
+        </details>
+        <details>
+          <summary><span class="es">¿En qué idioma y en qué países?</span><span class="en">Which language and countries?</span></summary>
+          <p><span class="es">En español o inglés. Atendemos empresas en México, Estados Unidos y el resto de Latinoamérica. Un solo precio en dólares.</span><span class="en">In English or Spanish. We serve companies in the US, Mexico and the rest of Latin America. One price in US dollars.</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="border-top:0;padding-top:0">
+    <div class="wrap">
+      <div class="final">
+        <h2><span class="es">Mejor saberlo hoy que enterarte por un cliente</span><span class="en">Better to know today than to hear it from a customer</span></h2>
+        <p><span class="es">10 minutos, gratis, y tu código no sale de tu computadora.</span><span class="en">10 minutes, free, and your code never leaves your computer.</span></p>
+        <a class="btn btn-primary btn-big" href="#registro"><span class="es">Empezar mi prueba gratis</span><span class="en">Start my free trial</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© <span id="yr">2026</span> GuardMyCode · <a href="../">guardmycode.com</a></span>
+  <span><a href="mailto:contacto@guardmycode.com">contacto@guardmycode.com</a> · <a href="https://wa.me/526444545047" target="_blank" rel="noopener">WhatsApp +52 644 454 5047</a></span>
+</footer>
+
+<script>
+/* ---------------- Settings (all public values, nothing secret) ----------------
+   LEADS_URL      Google Apps Script web app URL (https://script.google.com/macros/s/.../exec). It saves each sign-up
+                  in a Google Sheet, emails contacto@ and, if the visitor asks for it, starts the AI phone call.
+                  The ElevenLabs API key lives only inside Apps Script (Script Properties), never here.
+                  Empty = sign-ups are not saved; the visitor still gets the download.
+   CALLS_ON       true once the Twilio number is connected to the ElevenLabs agent and Apps Script has the call settings.
+                  Shows the "call me" checkbox.
+   CHAT_AGENT_ID  ElevenLabs agent ID (agent_...). Empty = assistant buttons hidden.
+   META_PIXEL_ID  Meta pixel for ads. Events: Lead (sign-up), InitiateCheckout (pay button), Contact (assistant). Empty = no tracking.
+   PAY_LINKS      Stripe Payment Links, same as the main site. Empty: main buttons open WhatsApp, yearly buttons hide. */
+const LEADS_URL = "";
+const CALLS_ON = false;
+const CHAT_AGENT_ID = "";
+const META_PIXEL_ID = "";
+const PAY_LINKS = {
+  report: "https://buy.stripe.com/6oU9AN7Ms7aOerU6BdejK02",
+  reportAnnual: "https://buy.stripe.com/5kQ7sFaYEfHkerU5x9ejK03",
+  quarterly: "",
+  annual: ""
+};
+const WHATSAPP = "526444545047";
+
+(function(){
+  const root = document.documentElement;
+  const isEn = () => root.lang === "en";
+  const $ = id => document.getElementById(id);
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // ---- Meta pixel (only if an ID is set) ----
+  let track = () => {};
+  if (/^\d{6,20}$/.test(META_PIXEL_ID)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID); fbq('track', 'PageView');
+    track = (ev, data) => { try { fbq('track', ev, data || {}); } catch(e) {} };
+  }
+
+  // ---- Language ----
+  function setLang(l){
+    if (l === "en") root.setAttribute("data-lang","en"); else root.removeAttribute("data-lang");
+    root.lang = l;
+    $("lang-es").setAttribute("aria-pressed", l !== "en");
+    $("lang-en").setAttribute("aria-pressed", l === "en");
+    try { localStorage.setItem("acg-lang", l); } catch(e) {}
+    document.querySelectorAll("option[data-es]").forEach(o => o.textContent = o.dataset[l === "en" ? "en" : "es"]);
+    document.querySelectorAll('select option[value=""]').forEach(o => o.textContent = l === "en" ? "Choose…" : "Elige…");
+    refreshWa();
+    if (chat) mountChat();
+  }
+
+  // ---- Pay buttons ----
+  function refreshWa(){
+    const msg = isEn() ? "Hi, I'd like to sign up for a GuardMyCode plan." : "Hola, quiero contratar un plan de GuardMyCode.";
+    document.querySelectorAll('[data-pay][data-fallback="wa"]').forEach(a => {
+      if (!/^https:\/\/buy\.stripe\.com\//.test(PAY_LINKS[a.dataset.pay] || "")) a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+    });
+  }
+  document.querySelectorAll("[data-pay]").forEach(a => {
+    const url = PAY_LINKS[a.dataset.pay] || "";
+    a.target = "_blank"; a.rel = "noopener";
+    if (/^https:\/\/buy\.stripe\.com\//.test(url)) { a.href = url; }
+    else if (a.dataset.fallback === "hide") { a.hidden = true; }
+    a.addEventListener("click", () => track("InitiateCheckout", { content_name: a.dataset.pay }));
+  });
+
+  // ---- Sign-up ----
+  const form = $("signup"), err = $("err");
+  if (LEADS_URL && CALLS_ON) $("call-opt").hidden = false;
+  const v = n => (form.elements[n] && form.elements[n].value || "").trim();
+  function phoneE164(){
+    const digits = v("phone").replace(/[^\d]/g, "");
+    if (v("cc") === "other") return v("phone").trim().startsWith("+") ? "+" + digits : "";
+    return digits.length === 10 ? "+" + v("cc") + digits : "";
+  }
+  function fail(es, en){ err.textContent = isEn() ? en : es; err.hidden = false; }
+  let lead = null;
+  form.addEventListener("submit", e => {
+    e.preventDefault(); err.hidden = true;
+    if (!v("name") || !v("company")) return fail("Escribe tu nombre y el de tu empresa.", "Enter your name and company.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return fail("Revisa tu correo.", "Check your email.");
+    const phone = phoneE164();
+    if (!phone) return fail("Escribe tu número a 10 dígitos (o con + y código de país si elegiste otro).", "Enter your 10-digit number (or + and country code if you picked other).");
+    if (!v("industry") || !v("size")) return fail("Elige a qué se dedica tu empresa y su tamaño.", "Pick your industry and company size.");
+    lead = {
+      name: v("name"), company: v("company"), email: v("email"), phone,
+      industry: v("industry"), size: v("size"),
+      wants_call: !!($("f-call").checked && CALLS_ON),
+      lang: isEn() ? "en" : "es", source: "landing-prueba",
+      utm: Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => /^(utm_|fbclid|gclid)/.test(k))),
+      website: v("website")   // honeypot: bots fill it, Apps Script drops those
+    };
+    if (LEADS_URL) {
+      // text/plain avoids a CORS preflight; Apps Script reads e.postData.contents.
+      fetch(LEADS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(lead) }).catch(() => {});
+    }
+    track("Lead", { content_name: "free-trial", industry: lead.industry, size: lead.size });
+    $("form-body").hidden = true; $("done").hidden = false;
+    $("call-note").hidden = !lead.wants_call;
+    if (chat) mountChat();
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // ---- AI assistant (ElevenLabs widget). Gets the sign-up details as dynamic variables once known. ----
+  let chat = null;
+  const agentOn = /^agent_[A-Za-z0-9]+$/.test(CHAT_AGENT_ID);
+  function mountChat(){
+    const vars = Object.assign({ lang: isEn() ? "en" : "es", source: "landing-prueba", stage: lead ? "signed_up" : "visitor" },
+      lead ? { lead_name: lead.name, lead_company: lead.company, industry: lead.industry, company_size: lead.size } : {});
+    if (chat) chat.remove();
+    chat = document.createElement("elevenlabs-convai");
+    chat.setAttribute("agent-id", CHAT_AGENT_ID);
+    chat.setAttribute("override-language", vars.lang);
+    chat.setAttribute("dynamic-variables", JSON.stringify(vars));
+    document.body.appendChild(chat);
+  }
+  if (agentOn) {
+    mountChat();
+    const s = document.createElement("script");
+    s.src = "https://unpkg.com/@elevenlabs/convai-widget-embed"; s.async = true;
+    document.body.appendChild(s);
+    document.querySelectorAll("[data-open-chat]").forEach(b => {
+      b.hidden = false;
+      b.addEventListener("click", () => {
+        track("Contact", { method: "assistant" });
+        // The widget sits in the bottom corner; open it by clicking its own button.
+        const btn = chat && chat.shadowRoot && chat.shadowRoot.querySelector("button");
+        if (btn) btn.click(); else chat.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }
+
+  // ---- Init ----
+  let saved = null;
+  try { saved = localStorage.getItem("acg-lang"); } catch(e) {}
+  const q = new URLSearchParams(location.search).get("lang");
+  $("lang-es").addEventListener("click", () => setLang("es"));
+  $("lang-en").addEventListener("click", () => setLang("en"));
+  setLang(q === "en" || q === "es" ? q : (saved === "en" ? "en" : "es"));
+})();
+</script>
+</body>
+</html>
