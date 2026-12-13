@@ -445,6 +445,13 @@ footer a{color:inherit}
    PAY_LINKS      Stripe Payment Links, same as the main site. Empty: main buttons open WhatsApp, yearly buttons hide. */
 const LEADS_URL = "https://script.google.com/macros/s/AKfycbxls02LLDI-cUiZXMkarQV6LqUVMODW21Z3HNKiDmrcdIrgFoYjrKfniVppZ5Qzqr8R/exec";
 const CALLS_ON = false;
+// Widget button and status texts, per site language (otherwise ElevenLabs shows its Spanish defaults).
+const CHAT_TEXTS = {
+  es: { "action-text": "¿Necesitas ayuda?", "start-call-text": "Iniciar llamada", "end-call-text": "Terminar",
+        "expand-text": "Abrir chat", "listening-text": "Escuchando", "speaking-text": "Hablando" },
+  en: { "action-text": "Need help?", "start-call-text": "Start a call", "end-call-text": "End",
+        "expand-text": "Open chat", "listening-text": "Listening", "speaking-text": "Talking" }
+};
 const CHAT_AGENT_ID = "agent_2301m9nzhn9sehq8dtmfknkbyvw0";
 const META_PIXEL_ID = "";
 const PAY_LINKS = {
@@ -551,6 +558,7 @@ const WHATSAPP = "526444545047";
     chat = document.createElement("elevenlabs-convai");
     chat.setAttribute("agent-id", CHAT_AGENT_ID);
     chat.setAttribute("override-language", vars.lang);
+    Object.entries(CHAT_TEXTS[vars.lang]).forEach(([k, v]) => chat.setAttribute(k, v));
     chat.setAttribute("dynamic-variables", JSON.stringify(vars));
     document.body.appendChild(chat);
   }

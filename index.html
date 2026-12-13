@@ -876,6 +876,13 @@ fetch("https://api.github.com/repos/tavovaz/guardmycode-site/releases/latest").t
   document.getElementById("dl-meta").innerHTML =
     '<span class="es">Versión ' + ver + ' · ' + mb + 'Windows 10 y 11 · Gratis</span><span class="en">Version ' + ver + ' · ' + mb + 'Windows 10 and 11 · Free</span>';
 }).catch(() => {});
+// Widget button and status texts, per site language (otherwise ElevenLabs shows its Spanish defaults).
+const CHAT_TEXTS = {
+  es: { "action-text": "¿Necesitas ayuda?", "start-call-text": "Iniciar llamada", "end-call-text": "Terminar",
+        "expand-text": "Abrir chat", "listening-text": "Escuchando", "speaking-text": "Hablando" },
+  en: { "action-text": "Need help?", "start-call-text": "Start a call", "end-call-text": "End",
+        "expand-text": "Open chat", "listening-text": "Listening", "speaking-text": "Talking" }
+};
 // Sales chat assistant (ElevenLabs Agents widget). The agent ID is public: it is not a secret key.
 // The agent must be public with its Allowlist set to guardmycode.com (ElevenLabs > Security).
 // While the ID is empty, no chat is shown and nothing loads from ElevenLabs.
@@ -889,6 +896,7 @@ if (/^agent_[A-Za-z0-9]+$/.test(CHAT_AGENT_ID)) {
     chat = document.createElement("elevenlabs-convai");
     chat.setAttribute("agent-id", CHAT_AGENT_ID);
     chat.setAttribute("override-language", lang);
+    Object.entries(CHAT_TEXTS[lang]).forEach(([k, v]) => chat.setAttribute(k, v));
     // The agent's prompt needs all of these; unknown ones go as "desconocido" or the agent may not start.
     chat.setAttribute("dynamic-variables", JSON.stringify({ lang: lang, source: "sitio", stage: "visitor",
       lead_name: "desconocido", lead_company: "desconocido", industry: "desconocido", company_size: "desconocido" }));
