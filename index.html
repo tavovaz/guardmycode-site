@@ -573,7 +573,7 @@ Row Level Security: <span class="hit">OFF</span>
         </div>
         <div class="deliv">
           <p class="label"><span class="es">Si el código vive en las computadoras</span><span class="en">If the code lives on computers</span></p>
-          <h3><span class="es">App para Windows</span><span class="en">Windows app</span></h3>
+          <h3><span class="es">App para Windows y Mac</span><span class="en">Windows and Mac app</span></h3>
           <p><span class="es">La app encuentra los proyectos, los revisa en la misma computadora y genera el reporte. El código no sale de tu empresa.</span><span class="en">The app finds the projects, checks them on that same computer and builds the report. The code never leaves your company.</span></p>
         </div>
       </div>
@@ -734,7 +734,7 @@ Row Level Security: <span class="hit">OFF</span>
         </details>
         <details>
           <summary><span class="es">¿Mi código sale de la empresa?</span><span class="en">Does my code leave the company?</span></summary>
-          <p><span class="es">Con la app para Windows, la revisión corre en tu computadora y solo compartes el reporte. Con GitHub, el acceso es de solo lectura y lo puedes quitar cuando quieras.</span><span class="en">With the Windows app, the review runs on your computer and you only share the report. With GitHub, access is read-only and you can revoke it anytime.</span></p>
+          <p><span class="es">Con la app para Windows o Mac, la revisión corre en tu computadora y solo compartes el reporte. Con GitHub, el acceso es de solo lectura y lo puedes quitar cuando quieras.</span><span class="en">With the Windows or Mac app, the review runs on your computer and you only share the report. With GitHub, access is read-only and you can revoke it anytime.</span></p>
         </details>
         <details>
           <summary><span class="es">¿En qué se diferencia de una herramienta de escaneo?</span><span class="en">How is this different from a scanning tool?</span></summary>
@@ -762,7 +762,7 @@ Row Level Security: <span class="hit">OFF</span>
         <div class="step">
           <span class="num">1</span>
           <h3><span class="es">Descarga</span><span class="en">Download</span></h3>
-          <p class="sub"><span class="es">Un solo archivo para Windows 10 u 11. No necesita instalación.</span><span class="en">One file for Windows 10 or 11. Nothing to install.</span></p>
+          <p class="sub"><span class="es">Para Windows 10 u 11<span data-mac-text hidden> o Mac (macOS 11 o más nuevo)</span>. No necesita instalación.</span><span class="en">For Windows 10 or 11<span data-mac-text hidden> or Mac (macOS 11 or newer)</span>. Nothing to install.</span></p>
         </div>
         <div class="step">
           <span class="num">2</span>
@@ -778,9 +778,12 @@ Row Level Security: <span class="hit">OFF</span>
 
       <div class="dl">
         <a class="btn btn-primary" id="dl-btn" href="https://github.com/tavovaz/guardmycode-site/releases/latest/download/GuardMyCode.exe"><span class="es">Descargar para Windows</span><span class="en">Download for Windows</span></a>
+        <a class="btn btn-ghost" data-mac="apple" hidden href="https://github.com/tavovaz/guardmycode-site/releases/latest/download/GuardMyCode-mac-apple.dmg"><span class="es">Mac con chip Apple (M1 o más nuevo)</span><span class="en">Mac with Apple chip (M1 or newer)</span></a>
+        <a class="btn btn-ghost" data-mac="intel" hidden href="https://github.com/tavovaz/guardmycode-site/releases/latest/download/GuardMyCode-mac-intel.dmg"><span class="es">Mac con Intel</span><span class="en">Mac with Intel</span></a>
         <span class="dl-meta" id="dl-meta"><span class="es">Windows 10 y 11 · Gratis</span><span class="en">Windows 10 and 11 · Free</span></span>
       </div>
       <p class="dl-note"><span class="es">Mientras terminamos de firmar el programa, Windows puede mostrar "Windows protegió su PC". Elige <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>.</span><span class="en">While we finish signing the program, Windows may show "Windows protected your PC". Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</span></p>
+      <p class="dl-note" data-mac-text hidden><span class="es">En Mac: abre el archivo .dmg y arrastra GuardMyCode a Aplicaciones. La primera vez, si macOS dice que no puede verificarlo, ve a <strong>Configuración del Sistema → Privacidad y seguridad</strong> y elige <strong>Abrir de todas formas</strong>. ¿No sabes qué chip tiene tu Mac? Menú  → <strong>Acerca de esta Mac</strong>.</span><span class="en">On Mac: open the .dmg file and drag GuardMyCode to Applications. The first time, if macOS says it can't verify it, go to <strong>System Settings → Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong>. Not sure which chip your Mac has? Apple menu  → <strong>About This Mac</strong>.</span></p>
     </div>
   </section>
 
@@ -870,11 +873,22 @@ document.querySelectorAll("[data-pay]").forEach(a => {
 // Version and size of the newest approved download.
 fetch("https://api.github.com/repos/tavovaz/guardmycode-site/releases/latest").then(r => r.ok ? r.json() : null).then(rel => {
   if (!rel) return;
+  const names = (rel.assets || []).map(a => a.name);
   const exe = (rel.assets || []).find(a => a.name === "GuardMyCode.exe");
   const ver = (rel.tag_name || "").replace(/^v/, "").replace(/[^\w.-]/g, "");
   const mb = exe ? Math.round(exe.size / 1048576) + " MB · " : "";
+  // Mac buttons appear only once an approved release carries the Mac files.
+  const mac = names.includes("GuardMyCode-mac-apple.dmg") || names.includes("GuardMyCode-mac-intel.dmg");
+  document.querySelectorAll("[data-mac]").forEach(b => b.hidden = !names.includes("GuardMyCode-mac-" + b.dataset.mac + ".dmg"));
+  document.querySelectorAll("[data-mac-text]").forEach(n => n.hidden = !mac);
+  if (mac && /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2) {
+    // A Mac visitor sees the Mac downloads first.
+    const win = document.getElementById("dl-btn");
+    win.classList.replace("btn-primary", "btn-ghost");
+    document.querySelectorAll("[data-mac]:not([hidden])").forEach((b, i) => { if (i === 0) b.classList.replace("btn-ghost", "btn-primary"); win.before(b); });
+  }
   document.getElementById("dl-meta").innerHTML =
-    '<span class="es">Versión ' + ver + ' · ' + mb + 'Windows 10 y 11 · Gratis</span><span class="en">Version ' + ver + ' · ' + mb + 'Windows 10 and 11 · Free</span>';
+    '<span class="es">Versión ' + ver + ' · ' + mb + 'Windows 10 y 11' + (mac ? ' · Mac' : '') + ' · Gratis</span><span class="en">Version ' + ver + ' · ' + mb + 'Windows 10 and 11' + (mac ? ' · Mac' : '') + ' · Free</span>';
 }).catch(() => {});
 // Widget button and status texts, per site language (otherwise ElevenLabs shows its Spanish defaults).
 const CHAT_TEXTS = {
