@@ -199,7 +199,7 @@ footer a{color:inherit}
 
 <main>
   <div class="wrap hero">
-    <p class="label"><span class="es">Prueba gratis · Windows · tu código no sale de tu computadora</span><span class="en">Free trial · Windows · your code never leaves your computer</span></p>
+    <p class="label"><span class="es">Prueba gratis · Windows<span data-mac-text hidden> y Mac</span> · tu código no sale de tu computadora</span><span class="en">Free trial · Windows<span data-mac-text hidden> and Mac</span> · your code never leaves your computer</span></p>
     <h1>
       <span class="es">¿Qué dejó expuesto la IA en tu código? <em>Descúbrelo gratis en 10 minutos.</em></span>
       <span class="en">What did AI leave exposed in your code? <em>Find out free in 10 minutes.</em></span>
@@ -314,16 +314,19 @@ footer a{color:inherit}
           <span class="ok">✓ <span class="es">Registro listo</span><span class="en">You're signed up</span></span>
           <h3 style="margin-top:8px"><span class="es">Descarga y corre tu prueba</span><span class="en">Download and run your trial</span></h3>
           <ol class="howto">
-            <li><span class="es">Descarga el archivo (Windows 10 u 11). No necesita instalación.</span><span class="en">Download the file (Windows 10 or 11). Nothing to install.</span></li>
+            <li><span class="es">Descarga el archivo (Windows 10 u 11<span data-mac-text hidden>, o Mac con macOS 11 o más nuevo</span>). No necesita instalación.</span><span class="en">Download the file (Windows 10 or 11<span data-mac-text hidden>, or Mac with macOS 11 or newer</span>). Nothing to install.</span></li>
             <li><span class="es">Si Windows muestra "Windows protegió su PC", elige <b>Más información</b> y <b>Ejecutar de todas formas</b>.</span><span class="en">If Windows shows "Windows protected your PC", choose <b>More info</b>, then <b>Run anyway</b>.</span></li>
+            <li data-mac-text hidden><span class="es">En Mac: abre el .dmg y arrastra GuardMyCode a Aplicaciones. Si macOS dice que no puede verificarlo, ve a <b>Configuración del Sistema → Privacidad y seguridad</b> y elige <b>Abrir de todas formas</b>.</span><span class="en">On Mac: open the .dmg and drag GuardMyCode to Applications. If macOS says it can't verify it, go to <b>System Settings → Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</span></li>
             <li><span class="es">Agrega tus carpetas o usa "Buscar proyectos", escribe el nombre de tu empresa y dale Revisar.</span><span class="en">Add your folders or use "Find projects", type your company name and click Review.</span></li>
           </ol>
           <p class="call-note" id="call-note" hidden><span class="es">📞 El asistente te llamará en unos minutos al número que dejaste.</span><span class="en">📞 The assistant will call you in a few minutes at the number you gave.</span></p>
           <div class="actions">
             <a class="btn btn-primary btn-big" id="dl" href="https://github.com/tavovaz/guardmycode-site/releases/latest/download/GuardMyCode.exe"><span class="es">Descargar para Windows</span><span class="en">Download for Windows</span></a>
+            <a class="btn btn-ghost btn-big" data-mac="apple" hidden href="https://github.com/tavovaz/guardmycode-site/releases/latest/download/GuardMyCode-mac-apple.dmg"><span class="es">Mac con chip Apple (M1 o más nuevo)</span><span class="en">Mac with Apple chip (M1 or newer)</span></a>
+            <a class="btn btn-ghost btn-big" data-mac="intel" hidden href="https://github.com/tavovaz/guardmycode-site/releases/latest/download/GuardMyCode-mac-intel.dmg"><span class="es">Mac con Intel</span><span class="en">Mac with Intel</span></a>
             <button type="button" class="btn btn-ghost btn-big" data-open-chat hidden><span class="es">Preguntarle al asistente</span><span class="en">Ask the assistant</span></button>
           </div>
-          <p class="privacy"><span class="es">¿Tu código está en GitHub y no en una PC con Windows? <a id="wa-github" target="_blank" rel="noopener" href="https://wa.me/526444545047">Escríbenos</a> y lo revisamos con acceso de solo lectura.</span><span class="en">Is your code on GitHub rather than a Windows PC? <a id="wa-github-en" target="_blank" rel="noopener" href="https://wa.me/526444545047">Message us</a> and we'll review it with read-only access.</span></p>
+          <p class="privacy"><span class="es">¿Tu código está en GitHub y no en tu computadora? <a id="wa-github" target="_blank" rel="noopener" href="https://wa.me/526444545047">Escríbenos</a> y lo revisamos con acceso de solo lectura.</span><span class="en">Is your code on GitHub rather than on your computer? <a id="wa-github-en" target="_blank" rel="noopener" href="https://wa.me/526444545047">Message us</a> and we'll review it with read-only access.</span></p>
         </div>
       </form>
     </div>
@@ -433,6 +436,19 @@ footer a{color:inherit}
 </footer>
 
 <script>
+// Mac buttons appear only once an approved release carries the Mac files.
+fetch("https://api.github.com/repos/tavovaz/guardmycode-site/releases/latest").then(r => r.ok ? r.json() : null).then(rel => {
+  if (!rel) return;
+  const names = (rel.assets || []).map(a => a.name);
+  const mac = names.some(n => /^GuardMyCode-mac-(apple|intel)\.dmg$/.test(n));
+  document.querySelectorAll("[data-mac]").forEach(b => b.hidden = !names.includes("GuardMyCode-mac-" + b.dataset.mac + ".dmg"));
+  document.querySelectorAll("[data-mac-text]").forEach(n => n.hidden = !mac);
+  if (mac && /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2) {
+    const win = document.getElementById("dl");
+    win.classList.replace("btn-primary", "btn-ghost");
+    document.querySelectorAll("[data-mac]:not([hidden])").forEach((b, i) => { if (i === 0) b.classList.replace("btn-ghost", "btn-primary"); win.before(b); });
+  }
+}).catch(() => {});
 /* ---------------- Settings (all public values, nothing secret) ----------------
    LEADS_URL      Google Apps Script web app URL (https://script.google.com/macros/s/.../exec). It saves each sign-up
                   in a Google Sheet, emails contacto@ and, if the visitor asks for it, starts the AI phone call.
