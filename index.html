@@ -855,9 +855,9 @@ Row Level Security: <span class="hit">OFF</span>
 // Paste each link from Stripe here. While a link is empty, its button keeps the old behavior.
 const PAY_LINKS = {
   report: "https://buy.stripe.com/6oU9AN7Ms7aOerU6BdejK02",     // US$349 every 3 months: full report + fix plan, no fixes. The old US$290 one-time link was retired. Until the new link is pasted the button goes to #contacto.
-  reportAnnual: "",  // US$1,047 per year for the same plan (one quarter free). The old US$1,120 link was retired. Button stays hidden until the new link is pasted.
-  quarterly: "",  // US$749 every 3 months ("We fix it", up to 3 projects). Until a link is pasted the button goes to #contacto.
-  annual: ""      // US$2,247 per year (one quarter free). Button stays hidden until a link is pasted.
+  reportAnnual: "https://buy.stripe.com/eVq14h8QweDg2Jc9NpejK04",  // US$1,047 per year for the same plan (one quarter free). The old US$1,120 link was deactivated.
+  quarterly: "https://buy.stripe.com/5kQ7sF0k052G5VogbNejK05",  // US$749 every 3 months ("We fix it", up to 3 projects).
+  annual: "https://buy.stripe.com/9B66oB1o4fHkcjM8JlejK06"       // US$2,247 per year (one quarter free).
 };
 document.querySelectorAll("[data-pay]").forEach(a => {
   const key = a.dataset.pay, url = PAY_LINKS[key] || "";
