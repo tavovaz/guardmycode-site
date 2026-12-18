@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="GuardMyCode revisa las apps y scripts que tu equipo hizo con IA: llaves expuestas, datos abiertos, corrección y protección. México y EE.UU.">
+<meta name="description" content="GuardMyCode revisa las apps y scripts que tu equipo hizo con IA: llaves expuestas, datos abiertos, malware en librerías, corrección y protección. México y EE.UU.">
 <meta property="og:title" content="GuardMyCode">
 <meta property="og:description" content="Seguridad para código hecho con IA: diagnóstico, corrección y protección.">
 <meta property="og:image" content="https://guardmycode.com/icon-256.png">
@@ -263,6 +263,7 @@ footer{padding-block:36px;color:var(--muted);font-size:.92rem;display:flex;flex-
 .downloads a:hover{border-color:var(--accent)}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.detects{list-style:none;padding:0;margin:14px 0 0;max-width:820px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem;font-weight:600}.detects li::before{content:"✓ ";color:#22b573}.detects li.mal::before{content:"⚠ ";color:#dc2626}
 </style>
 </head>
 <body>
@@ -297,12 +298,18 @@ footer{padding-block:36px;color:var(--muted);font-size:.92rem;display:flex;flex-
         <span class="en">Your team already codes with AI. <em>Who checks what it built?</em></span>
       </h1>
       <p class="lede">
-        <span class="es">Revisamos las apps, scripts y automatizaciones que tu equipo hizo con herramientas de IA. Encontramos llaves expuestas, datos de clientes abiertos y librerías maliciosas, los corregimos y dejamos guardias para que no vuelva a pasar.</span>
-        <span class="en">We review the apps, scripts and automations your team built with AI tools. We find exposed keys, open customer data and malicious libraries, fix them, and put guardrails in place so it doesn't happen again.</span>
+        <span class="es">Revisamos las apps, scripts y automatizaciones que tu equipo hizo con herramientas de IA. Encontramos llaves expuestas, datos de clientes abiertos y archivos maliciosos (malware) escondidos en librerías, los corregimos y dejamos guardias para que no vuelva a pasar.</span>
+        <span class="en">We review the apps, scripts and automations your team built with AI tools. We find exposed keys, open customer data and malicious files (malware) hidden in libraries, fix them, and put guardrails in place so it doesn't happen again.</span>
       </p>
       <div class="tools" aria-label="Herramientas">
         <span>ChatGPT</span><span>Claude</span><span>Claude Code</span><span>GitHub Copilot</span><span>Cursor</span><span>Codex</span><span>Gemini</span><span>Windsurf</span><span>Lovable</span><span>Bolt</span><span>v0</span><span>Replit</span><span>Devin</span><span>Amazon Q</span><span>Tabnine</span><span>Cline</span><span>Base44</span><span class="more"><span class="es">y cientos más</span><span class="en">and hundreds more</span></span>
       </div>
+      <ul class="detects">
+        <li><span class="es">Proyectos que tu equipo hizo con IA</span><span class="en">Projects your team built with AI</span></li>
+      <li><span class="es">Llaves y contraseñas expuestas</span><span class="en">Exposed keys and passwords</span></li>
+      <li><span class="es">Datos de clientes abiertos</span><span class="en">Open customer data</span></li>
+      <li class="mal"><span class="es">Archivos maliciosos (malware) en librerías</span><span class="en">Malicious files (malware) in libraries</span></li>
+    </ul>
       <div class="cta-row">
         <a class="btn btn-primary" href="#descargar"><span class="es">Diagnóstico gratis</span><span class="en">Free assessment</span></a>
         <a class="btn btn-ghost" href="#ejemplos"><span class="es">Ver ejemplos reales</span><span class="en">See real examples</span></a>
