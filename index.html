@@ -793,7 +793,7 @@ Row Level Security: <span class="hit">OFF</span>
         </div>
       </div>
 
-      <!-- The free download asks for name, company, email and WhatsApp first (saved via Apps Script, same as /prueba/). -->
+      <!-- The free download asks for name, company and email first (WhatsApp optional) (saved via Apps Script, same as /prueba/). -->
       <form class="signup" id="dl-form" novalidate>
         <h3><span class="es">Déjanos tus datos para descargar</span><span class="en">Leave your details to download</span></h3>
         <p class="intro"><span class="es">La descarga aparece al instante. Te escribimos solo si necesitas ayuda con tus resultados.</span><span class="en">The download appears right away. We only reach out if you need help with your results.</span></p>
@@ -803,8 +803,8 @@ Row Level Security: <span class="hit">OFF</span>
         </div>
         <div class="two">
           <div class="field"><label for="d-email"><span class="es">Correo de trabajo</span><span class="en">Work email</span></label><input id="d-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="d-phone"><span class="es">WhatsApp / celular</span><span class="en">WhatsApp / mobile</span></label>
-            <div class="phone"><select name="cc" id="d-cc" aria-label="Código de país / Country code"><option value="52">MX +52</option><option value="1">US/CA +1</option><option value="other">+ …</option></select><input id="d-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" required></div>
+          <div class="field"><label for="d-phone"><span class="es">WhatsApp / celular (opcional)</span><span class="en">WhatsApp / mobile (optional)</span></label>
+            <div class="phone"><select name="cc" id="d-cc" aria-label="Código de país / Country code"><option value="52">MX +52</option><option value="1">US/CA +1</option><option value="other">+ …</option></select><input id="d-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel"></div>
           </div>
         </div>
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
@@ -908,7 +908,7 @@ document.querySelectorAll("[data-pay]").forEach(a => {
   document.querySelectorAll('[data-pay-note="' + key + '"]').forEach(n => n.hidden = false);
 });
 
-// Free download: ask for name, company, email and WhatsApp first. A visitor who already signed up
+// Free download: ask for name, company and email first (WhatsApp optional). A visitor who already signed up
 // on this browser (here or on /prueba/) sees the download buttons directly.
 const LEADS_URL = "https://script.google.com/macros/s/AKfycbxls02LLDI-cUiZXMkarQV6LqUVMODW21Z3HNKiDmrcdIrgFoYjrKfniVppZ5Qzqr8R/exec";
 (function(){
@@ -932,8 +932,9 @@ const LEADS_URL = "https://script.google.com/macros/s/AKfycbxls02LLDI-cUiZXMkarQ
     e.preventDefault(); err.hidden = true;
     if (!v("name") || !v("company")) return fail("Escribe tu nombre y el de tu empresa.", "Enter your name and company.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return fail("Revisa tu correo.", "Check your email.");
-    const phone = phoneE164();
-    if (!phone) return fail("Escribe tu número a 10 dígitos (o con + y código de país si elegiste otro).", "Enter your 10-digit number (or + and country code if you picked other).");
+    // WhatsApp is optional (the assistant asks for it later); if typed, it must be a valid number.
+    const phone = v("phone") ? phoneE164() : "";
+    if (v("phone") && !phone) return fail("Revisa tu número: 10 dígitos (o con + y código de país si elegiste otro). Puedes dejarlo vacío.", "Check your number: 10 digits (or + and country code if you picked other). You can leave it empty.");
     const lead = {
       name: v("name"), company: v("company"), email: v("email"), phone,
       industry: "", size: "", wants_call: false,
