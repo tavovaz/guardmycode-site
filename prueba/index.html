@@ -21,6 +21,7 @@
 :root{
   --bg:#f3f5f8; --surface:#ffffff; --ink:#132030; --muted:#566476; --line:#d8dfe7; --soft:#e9eef4;
   --accent:#4338ca; --accent-ink:#3730a3; --on-accent:#ffffff; --ok:#1a7f37;
+  --code-bg:#0f1a26; --code-ink:#d7e3f0; --code-dim:#7f93a8; --code-hit:#ff8f7a;
   --sev-crit:#b42318; --sev-high:#d9480f; --sev-med:#b07d00; --sev-low:#2f6fb5;
   --g-a:#1a7f37; --g-b:#4d8b1f; --g-d:#d9480f;
   --font-display:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;
@@ -31,6 +32,7 @@
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#0c131b; --surface:#131d28; --ink:#e5ecf3; --muted:#9aa9b9; --line:#243243; --soft:#1a2633;
+  --code-bg:#08101a; --code-ink:#d7e3f0; --code-dim:#7f93a8; --code-hit:#ff9d8a;
   --accent:#a5b4fc; --accent-ink:#c7d2fe; --on-accent:#0c131b; --ok:#4ade80; --sev-low:#4f8fd6; color-scheme:dark}}
 :root:not([data-lang="en"]) .en, :root[data-lang="en"] .es{display:none!important}
 *{box-sizing:border-box}
@@ -183,6 +185,19 @@ footer a{color:inherit}
 .tools>span{font:500 .82rem var(--font-mono);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--surface)}
 .tools>span.more{color:var(--accent);border-style:dashed;font-weight:600}
 .detects{list-style:none;padding:0;margin:14px auto 0;justify-content:center;max-width:820px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem;font-weight:600}.detects li::before{content:"✓ ";color:#22b573}.detects li.mal::before{content:"⚠ ";color:#dc2626}
+.finding-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:1000px){.finding-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.finding-grid{grid-template-columns:1fr}}
+.finding{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.chip{align-self:flex-start;font:700 .72rem var(--font-mono);letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:5px;color:#fff}
+.c-crit{background:var(--sev-crit)} .c-high{background:var(--sev-high)} .c-med{background:var(--sev-med)} .c-low{background:var(--sev-low)}
+.finding h3{font-size:1.18rem;font-weight:700}
+pre.snip{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:8px;padding:12px 14px;font:400 .8rem/1.55 var(--font-mono);overflow-x:auto;white-space:pre}
+pre.snip .dim{color:var(--code-dim)}
+pre.snip .hit{color:var(--code-hit);font-weight:600}
+.finding .why{color:var(--muted);font-size:.98rem}
+.finding .fix{margin-top:auto;font-size:.95rem;border-top:1px solid var(--line);padding-top:12px}
+.finding .fix b{color:var(--g-a)}
 </style>
 
 </head>
@@ -250,6 +265,81 @@ footer a{color:inherit}
       </ul>
     </div>
   </section>
+
+    <section class="block" id="ejemplos-hallazgos">
+    <div class="wrap">
+      <div class="sec-title">
+        <p class="label"><span class="es">Ejemplos de lo que encuentra</span><span class="en">Examples of what it finds</span></p>
+        <h2><span class="es">Lo que la IA escribe rápido y nadie revisa</span><span class="en">What AI writes fast and nobody reviews</span></h2>
+        <p><span class="es">Las herramientas de IA resuelven la tarea, pero no piensan en quién más puede ver el código. Estos son los problemas que más encontramos en empresas pequeñas y medianas.</span><span class="en">AI tools get the task done, but they don't think about who else can see the code. These are the problems we find most often in small and mid-size companies.</span></p>
+      </div>
+
+      <div class="finding-grid">
+        <article class="finding">
+          <span class="chip c-crit"><span class="es">Crítica</span><span class="en">Critical</span></span>
+          <h3><span class="es">Llaves de pago escritas en el código</span><span class="en">Paid API keys written in the code</span></h3>
+<pre class="snip"><span class="dim">// src/chat.js</span>
+const openai = new OpenAI({
+  apiKey: <span class="hit">"sk-proj-Xq7…redactada"</span>
+});</pre>
+          <p class="why"><span class="es">Cualquiera con acceso al repositorio puede usar tu cuenta. Una llave filtrada puede generar miles de dólares de consumo en una noche.</span><span class="en">Anyone with access to the repository can use your account. A leaked key can run up thousands of dollars overnight.</span></p>
+          <p class="fix"><b><span class="es">Cómo lo dejamos:</span><span class="en">How we leave it:</span></b> <span class="es">llave revocada y rotada, guardada como variable de entorno.</span><span class="en">key revoked and rotated, stored as an environment variable.</span></p>
+        </article>
+
+        <article class="finding">
+          <span class="chip c-crit"><span class="es">Crítica</span><span class="en">Critical</span></span>
+          <h3><span class="es">Base de datos abierta al público</span><span class="en">Database open to the public</span></h3>
+<pre class="snip"><span class="dim">-- Supabase, tabla "clientes"</span>
+Row Level Security: <span class="hit">OFF</span>
+<span class="dim">-- la llave pública lee todo</span></pre>
+          <p class="why"><span class="es">Apps hechas con Lovable, Bolt o v0 suelen salir así. Con la llave que va en la página web se pueden descargar nombres, teléfonos y direcciones.</span><span class="en">Apps built with Lovable, Bolt or v0 often ship like this. The key that ships in the web page is enough to download names, phones and addresses.</span></p>
+          <p class="fix"><b><span class="es">Cómo lo dejamos:</span><span class="en">How we leave it:</span></b> <span class="es">reglas de acceso por usuario, listas para aplicar.</span><span class="en">per-user access rules, ready to apply.</span></p>
+        </article>
+
+        <article class="finding">
+          <span class="chip c-high"><span class="es">Alta</span><span class="en">High</span></span>
+          <h3><span class="es">Contraseñas en archivos .env subidos</span><span class="en">Passwords in committed .env files</span></h3>
+<pre class="snip">$ git log --all -- .env
+<span class="hit">DB_PASSWORD=Pedidos2024!</span>
+<span class="hit">SMTP_PASS=…</span></pre>
+          <p class="why"><span class="es">Aunque después se borre el archivo, queda en el historial. Revisamos el historial completo, no solo la versión actual.</span><span class="en">Even after the file is deleted, it stays in the history. We check the full history, not just the current version.</span></p>
+          <p class="fix"><b><span class="es">Cómo lo dejamos:</span><span class="en">How we leave it:</span></b> <span class="es">contraseñas cambiadas y .gitignore que bloquea el archivo.</span><span class="en">passwords changed and a .gitignore that blocks the file.</span></p>
+        </article>
+
+        <article class="finding">
+          <span class="chip c-high"><span class="es">Alta</span><span class="en">High</span></span>
+          <h3><span class="es">Consultas que aceptan cualquier texto</span><span class="en">Queries that accept any text</span></h3>
+<pre class="snip">db.query(
+  <span class="hit">"SELECT * FROM pedidos WHERE id = "
+  + req.query.id</span>
+);</pre>
+          <p class="why"><span class="es">Con un texto bien armado en la URL, un extraño puede leer o borrar la base completa (inyección SQL).</span><span class="en">With crafted text in the URL, a stranger can read or delete the whole database (SQL injection).</span></p>
+          <p class="fix"><b><span class="es">Cómo lo dejamos:</span><span class="en">How we leave it:</span></b> <span class="es">consultas con parámetros, probadas.</span><span class="en">parameterized queries, tested.</span></p>
+        </article>
+
+        <article class="finding">
+          <span class="chip c-crit"><span class="es">Crítica</span><span class="en">Critical</span></span>
+          <h3><span class="es">Librerías falsas o maliciosas</span><span class="en">Fake or malicious libraries</span></h3>
+<pre class="snip">$ npm install <span class="hit">react-pdf-invoice-gen</span>
+<span class="dim"># no existe en el registro oficial;
+# un atacante puede publicarlo</span></pre>
+          <p class="why"><span class="es">La IA a veces recomienda librerías que no existen o con un nombre casi igual al de una famosa. Los atacantes las publican con código que roba llaves y datos en cuanto se instala: es el "troyano" de los programadores.</span><span class="en">AI sometimes suggests libraries that don't exist or whose name is one letter off a famous one. Attackers publish them with code that steals keys and data the moment it is installed: the developers' trojan.</span></p>
+          <p class="fix"><b><span class="es">Cómo lo dejamos:</span><span class="en">How we leave it:</span></b> <span class="es">cada librería verificada contra npm y PyPI y contra la lista de malware conocido, y revisamos los comandos que corren al instalarse.</span><span class="en">every library checked against npm, PyPI and the known-malware list, and we review the commands that run on install.</span></p>
+        </article>
+
+        <article class="finding">
+          <span class="chip c-med"><span class="es">Media</span><span class="en">Medium</span></span>
+          <h3><span class="es">Conexiones que no verifican el certificado</span><span class="en">Connections that skip certificate checks</span></h3>
+<pre class="snip">ssl: {
+  <span class="hit">rejectUnauthorized: false</span>
+}</pre>
+          <p class="why"><span class="es">La IA lo agrega para que "funcione". La conexión queda cifrada, pero sin confirmar con quién estás hablando.</span><span class="en">AI adds it to make things "work". The connection stays encrypted, but without confirming who is on the other end.</span></p>
+          <p class="fix"><b><span class="es">Cómo lo dejamos:</span><span class="en">How we leave it:</span></b> <span class="es">verificación activa con el certificado correcto.</span><span class="en">verification on, with the right certificate.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
 
   <section class="block" id="resultados">
     <div class="wrap">
