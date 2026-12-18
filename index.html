@@ -81,7 +81,8 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;backgroun
 .hero h1 em{font-style:normal;color:var(--accent)}
 .lede{font-size:var(--step-1);color:var(--muted);max-width:34em;margin-top:22px}
 .tools{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
-.tools span{font:500 .82rem var(--font-mono);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--surface)}
+.tools>span{font:500 .82rem var(--font-mono);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--surface)}
+.tools>span.more{color:var(--accent);border-style:dashed;font-weight:600}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 @media (max-width:900px){.hero{grid-template-columns:1fr}}
 
@@ -300,7 +301,7 @@ footer{padding-block:36px;color:var(--muted);font-size:.92rem;display:flex;flex-
         <span class="en">We review the apps, scripts and automations your team built with AI tools. We find exposed keys, open customer data and malicious libraries, fix them, and put guardrails in place so it doesn't happen again.</span>
       </p>
       <div class="tools" aria-label="Herramientas">
-        <span>ChatGPT</span><span>Claude Code</span><span>GitHub Copilot</span><span>Cursor</span><span>Codex</span><span>Lovable</span><span>Bolt</span><span>v0</span>
+        <span>ChatGPT</span><span>Claude</span><span>Claude Code</span><span>GitHub Copilot</span><span>Cursor</span><span>Codex</span><span>Gemini</span><span>Windsurf</span><span>Lovable</span><span>Bolt</span><span>v0</span><span>Replit</span><span>Devin</span><span>Amazon Q</span><span>Tabnine</span><span>Cline</span><span>Base44</span><span class="more"><span class="es">y cientos más</span><span class="en">and hundreds more</span></span>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="#descargar"><span class="es">Diagnóstico gratis</span><span class="en">Free assessment</span></a>
@@ -759,7 +760,7 @@ Row Level Security: <span class="hit">OFF</span>
         </details>
         <details>
           <summary><span class="es">¿Qué herramientas de IA cubren?</span><span class="en">Which AI tools do you cover?</span></summary>
-          <p><span class="es">Cualquiera que genere código: ChatGPT, Claude, GitHub Copilot, Cursor, Codex, Windsurf, Lovable, Bolt, v0 y similares. Revisamos el resultado, no la herramienta.</span><span class="en">Any tool that writes code: ChatGPT, Claude, GitHub Copilot, Cursor, Codex, Windsurf, Lovable, Bolt, v0 and similar. We review the output, not the tool.</span></p>
+          <p><span class="es">Cualquiera que genere código: ChatGPT, Claude, GitHub Copilot, Cursor, Codex, Gemini, Windsurf, Lovable, Bolt, v0, Replit y cientos más. Revisamos el resultado, no la herramienta.</span><span class="en">Any tool that writes code: ChatGPT, Claude, GitHub Copilot, Cursor, Codex, Gemini, Windsurf, Lovable, Bolt, v0, Replit and hundreds more. We review the output, not the tool.</span></p>
         </details>
       </div>
     </div>
