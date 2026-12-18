@@ -182,6 +182,7 @@ footer a{color:inherit}
 .tools{margin:22px auto 0;max-width:820px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .tools>span{font:500 .82rem var(--font-mono);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--surface)}
 .tools>span.more{color:var(--accent);border-style:dashed;font-weight:600}
+.detects{list-style:none;padding:0;margin:14px auto 0;justify-content:center;max-width:820px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem;font-weight:600}.detects li::before{content:"✓ ";color:#22b573}.detects li.mal::before{content:"⚠ ";color:#dc2626}
 </style>
 
 </head>
@@ -208,12 +209,18 @@ footer a{color:inherit}
       <span class="en">What did AI leave exposed in your code? <em>Find out free in 10 minutes.</em></span>
     </h1>
     <p class="lede">
-      <span class="es">Regístrate, descarga GuardMyCode y recibe la calificación A–F de los proyectos que tu equipo hizo con IA.<span data-agent> Nuestro asistente de IA te explica los resultados y te ayuda a decidir el siguiente paso.</span><span data-no-agent> Si tienes dudas, te las resolvemos por WhatsApp.</span></span>
-      <span class="en">Sign up, download GuardMyCode and get an A–F grade for the projects your team built with AI.<span data-agent> Our AI assistant explains the results and helps you choose the next step.</span><span data-no-agent> Questions? We answer them on WhatsApp.</span></span>
+      <span class="es">Regístrate, descarga GuardMyCode y recibe la calificación A–F de los proyectos que tu equipo hizo con IA: llaves expuestas, datos de clientes y archivos maliciosos (malware).<span data-agent> Nuestro asistente de IA te explica los resultados y te ayuda a decidir el siguiente paso.</span><span data-no-agent> Si tienes dudas, te las resolvemos por WhatsApp.</span></span>
+      <span class="en">Sign up, download GuardMyCode and get an A–F grade for the projects your team built with AI: exposed keys, customer data and malicious files (malware).<span data-agent> Our AI assistant explains the results and helps you choose the next step.</span><span data-no-agent> Questions? We answer them on WhatsApp.</span></span>
     </p>
     <div class="tools" aria-label="Herramientas">
       <span>ChatGPT</span><span>Claude</span><span>Claude Code</span><span>GitHub Copilot</span><span>Cursor</span><span>Codex</span><span>Gemini</span><span>Windsurf</span><span>Lovable</span><span>Bolt</span><span>v0</span><span>Replit</span><span>Devin</span><span>Amazon Q</span><span>Tabnine</span><span>Cline</span><span>Base44</span><span class="more"><span class="es">y cientos más</span><span class="en">and hundreds more</span></span>
     </div>
+    <ul class="detects">
+      <li><span class="es">Proyectos que tu equipo hizo con IA</span><span class="en">Projects your team built with AI</span></li>
+      <li><span class="es">Llaves y contraseñas expuestas</span><span class="en">Exposed keys and passwords</span></li>
+      <li><span class="es">Datos de clientes abiertos</span><span class="en">Open customer data</span></li>
+      <li class="mal"><span class="es">Archivos maliciosos (malware) en librerías</span><span class="en">Malicious files (malware) in libraries</span></li>
+    </ul>
     <div class="cta-row">
       <a class="btn btn-primary btn-big" href="#registro"><span class="es">Empezar mi prueba gratis</span><span class="en">Start my free trial</span></a>
       <a class="btn btn-ghost btn-big" href="#planes"><span class="es">Ver planes y comprar</span><span class="en">See plans and buy</span></a>
@@ -239,6 +246,7 @@ footer a{color:inherit}
         <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--accent)"/><path d="m7 12.5 3.2 3.2L17 9" stroke="var(--on-accent)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="es">No sabes si dentro del código hay llaves de OpenAI, Stripe o de la base de datos que cualquiera podría usar.</span><span class="en">You don't know whether the code holds OpenAI, Stripe or database keys that anyone could use.</span></span></li>
         <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--accent)"/><path d="m7 12.5 3.2 3.2L17 9" stroke="var(--on-accent)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="es">Un cliente, socio o auditor te preguntó cómo proteges sus datos y no tienes un documento que mostrar.</span><span class="en">A client, partner or auditor asked how you protect their data and you have nothing to show.</span></span></li>
         <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--accent)"/><path d="m7 12.5 3.2 3.2L17 9" stroke="var(--on-accent)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="es">Un freelancer o practicante programó con IA, entregó y nadie revisó lo que dejó.</span><span class="en">A freelancer or intern coded with AI, delivered, and nobody checked what they left behind.</span></span></li>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--accent)"/><path d="m7 12.5 3.2 3.2L17 9" stroke="var(--on-accent)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="es">Nadie revisó si las librerías que instaló la IA traen archivos maliciosos (malware) que roban llaves y contraseñas al instalarse.</span><span class="en">Nobody checked whether the libraries the AI installed carry malicious files (malware) that steal keys and passwords on install.</span></span></li>
       </ul>
     </div>
   </section>
