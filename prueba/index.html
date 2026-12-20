@@ -570,7 +570,7 @@ fetch("https://api.github.com/repos/tavovaz/guardmycode-site/releases/latest").t
    META_PIXEL_ID  Meta pixel for ads. Events: Lead (sign-up), InitiateCheckout (pay button), Contact (assistant). Empty = no tracking.
    PAY_LINKS      Stripe Payment Links, same as the main site. Empty: main buttons open WhatsApp, yearly buttons hide. */
 const LEADS_URL = "https://script.google.com/macros/s/AKfycbxls02LLDI-cUiZXMkarQV6LqUVMODW21Z3HNKiDmrcdIrgFoYjrKfniVppZ5Qzqr8R/exec";
-const CALLS_ON = false;
+const CALLS_ON = true;
 // Widget button and status texts, per site language (otherwise ElevenLabs shows its Spanish defaults).
 const CHAT_TEXTS = {
   es: { "action-text": "¿Necesitas ayuda?", "start-call-text": "Iniciar llamada", "end-call-text": "Terminar",
