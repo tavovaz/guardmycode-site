@@ -901,11 +901,13 @@ Row Level Security: <span class="hit">OFF</span>
 
 // Stripe Payment Links. These are public checkout URLs (no keys, nothing secret).
 // Paste each link from Stripe here. While a link is empty, its button keeps the old behavior.
+// PAUSED until the site download has an app that accepts license keys (v0.27.6+).
+// Links: license bJe7sF6Iobr4erU0cPejK07, licenseAnnual dRm00d7Ms52G2JccZBejK08, fix 3cI28l5Ek0MqfvY0cPejK0b, fixAnnual cNi28l6Ioan0fvY9NpejK0c (prefix https://buy.stripe.com/).
 const PAY_LINKS = {
-  license: "https://buy.stripe.com/bJe7sF6Iobr4erU0cPejK07",       // Licencia GuardMyCode, US$22 a month per computer.
-  licenseAnnual: "https://buy.stripe.com/dRm00d7Ms52G2JccZBejK08", // Licencia GuardMyCode, US$220 a year per computer.
-  fix: "https://buy.stripe.com/3cI28l5Ek0MqfvY0cPejK0b",           // Lo corregimos, US$35 a month per computer.
-  fixAnnual: "https://buy.stripe.com/cNi28l6Ioan0fvY9NpejK0c"      // Lo corregimos, US$350 a year per computer.
+  license: "",       // Licencia GuardMyCode, US$22 a month per computer.
+  licenseAnnual: "", // Licencia GuardMyCode, US$220 a year per computer.
+  fix: "",           // Lo corregimos, US$35 a month per computer.
+  fixAnnual: ""      // Lo corregimos, US$350 a year per computer.
 };
 document.querySelectorAll("[data-pay]").forEach(a => {
   const key = a.dataset.pay, url = PAY_LINKS[key] || "";
