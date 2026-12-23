@@ -209,6 +209,13 @@ pre.snip .hit{color:var(--code-hit);font-weight:600}
 .plan .pay-note{font-size:.85rem;color:var(--muted)}
 .plan .credit{font-size:.92rem;font-weight:600;color:var(--ink);border-top:1px dashed var(--line);padding-top:12px}
 .fine{margin-top:16px;color:var(--muted);font-size:.9rem}
+.ent{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:26px;display:grid;grid-template-columns:1fr 1.4fr;gap:26px}
+@media (max-width:900px){.ent{grid-template-columns:1fr}}
+.ent .price{font:800 1.6rem/1.1 var(--font-display);margin:6px 0 10px}
+.ent ul{margin:10px 0 0;padding-left:1.1em;display:grid;gap:6px;font-size:.98rem}
+.ent .signup{margin-top:0}
+.ent textarea{width:100%;min-height:70px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.ent-ok{font-weight:600}
 
 /* Who + FAQ */
 .who{display:flex;flex-wrap:wrap;gap:10px}
@@ -723,6 +730,57 @@ Row Level Security: <span class="hit">OFF</span>
           <p class="pay-note" data-pay-note="fix" hidden><span class="es">Al pagar eliges cuántas computadoras. Recibes tu clave de licencia en pantalla y por correo; la pegas en la app en "Mi licencia".</span><span class="en">At checkout you choose how many computers. You get your license key on screen and by email; paste it in the app under "My license".</span></p>
         </div>
       </div>
+      <!-- Enterprise: 10+ computers at a quoted price. The form goes to the license server (/v1/enterprise),
+           which emails us (reply goes to the customer) and sends the customer a "we got it". If it fails, email. -->
+      <div class="ent" id="enterprise">
+        <div>
+          <p class="label"><span class="es">Enterprise · 10 computadoras o más</span><span class="en">Enterprise · 10 computers or more</span></p>
+          <p class="price"><span class="es">Precio a tu medida</span><span class="en">Custom price</span></p>
+          <p><span class="es">Para equipos de 10 computadoras o más, con la Licencia o con Lo corregimos. Cuéntanos cuántas son y te mandamos el precio en un día hábil.</span><span class="en">For teams of 10 computers or more, with the License or with We fix it. Tell us how many and we'll send you the price within one business day.</span></p>
+          <ul>
+            <li><span class="es">Precio por volumen, mensual o anual</span><span class="en">Volume price, monthly or yearly</span></li>
+            <li><span class="es">Una liga de pago con tu precio</span><span class="en">One payment link with your price</span></li>
+            <li><span class="es">Una sola clave para todas tus computadoras, al instante</span><span class="en">One key for all your computers, right away</span></li>
+            <li><span class="es">Panel para ver y mover tus computadoras</span><span class="en">A panel to see and move your computers</span></li>
+          </ul>
+          <p class="pay-note" style="margin-top:12px"><span class="es">¿Prefieres correo? Escríbenos a <a href="mailto:contacto@guardmycode.com?subject=Cotizaci%C3%B3n%20Enterprise%20GuardMyCode">contacto@guardmycode.com</a> con el número de computadoras.</span><span class="en">Prefer email? Write to <a href="mailto:contacto@guardmycode.com?subject=GuardMyCode%20Enterprise%20quote">contacto@guardmycode.com</a> with the number of computers.</span></p>
+        </div>
+        <form class="signup" id="ent-form" novalidate>
+          <h3><span class="es">Pide tu precio</span><span class="en">Get your price</span></h3>
+          <div class="two">
+            <div class="field"><label for="e-name"><span class="es">Nombre</span><span class="en">Name</span></label><input id="e-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="e-company"><span class="es">Empresa</span><span class="en">Company</span></label><input id="e-company" name="company" autocomplete="organization" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="e-email"><span class="es">Correo de trabajo</span><span class="en">Work email</span></label><input id="e-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="e-phone"><span class="es">WhatsApp / teléfono (opcional)</span><span class="en">WhatsApp / phone (optional)</span></label><input id="e-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+52 …"></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="e-pcs"><span class="es">¿Cuántas computadoras?</span><span class="en">How many computers?</span></label><input id="e-pcs" name="computers" type="number" min="10" step="1" inputmode="numeric" required></div>
+            <div class="field"><label for="e-plan"><span class="es">Plan</span><span class="en">Plan</span></label>
+              <select id="e-plan" name="plan">
+                <option value="unsure" data-es="Aún no sé" data-en="Not sure yet">Aún no sé</option>
+                <option value="license" data-es="Licencia (encuentra y explica)" data-en="License (finds and explains)">Licencia (encuentra y explica)</option>
+                <option value="fix" data-es="Lo corregimos (además corrige)" data-en="We fix it (also fixes)">Lo corregimos (además corrige)</option>
+              </select></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="e-billing"><span class="es">Pago</span><span class="en">Billing</span></label>
+              <select id="e-billing" name="billing">
+                <option value="unsure" data-es="Aún no sé" data-en="Not sure yet">Aún no sé</option>
+                <option value="monthly" data-es="Mensual" data-en="Monthly">Mensual</option>
+                <option value="yearly" data-es="Anual" data-en="Yearly">Anual</option>
+              </select></div>
+            <div class="field"></div>
+          </div>
+          <div class="field"><label for="e-msg"><span class="es">Algo más que debamos saber (opcional)</span><span class="en">Anything else we should know (optional)</span></label><textarea id="e-msg" name="message" maxlength="2000"></textarea></div>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <p class="err" id="ent-err" hidden role="alert"></p>
+          <button type="submit" class="btn btn-primary"><span class="es">Pedir mi precio</span><span class="en">Get my price</span></button>
+          <p class="privacy"><span class="es">Nunca te pedimos tu código, llaves ni contraseñas. Tus datos no se comparten con nadie.</span><span class="en">We never ask for your code, keys or passwords. Your details are not shared with anyone.</span></p>
+        </form>
+        <p class="ent-ok" id="ent-ok" hidden role="status"><span class="es">✓ Listo. Te mandamos el precio y la liga de pago a tu correo en un día hábil. Revisa también tu carpeta de spam.</span><span class="en">✓ Done. We'll email you the price and a payment link within one business day. Please check your spam folder too.</span></p>
+      </div>
       <p class="fine"><span class="es">Los precios son por computadora, con proyectos ilimitados, para empresas y personas. Puedes comprar varias computadoras en el mismo pago. Se cobran cada mes o por año con dos meses gratis, y cancelas cuando quieras. La licencia funciona hasta 14 días sin internet y la puedes pasar a otra computadora hasta 3 veces al mes. Incluye hasta 20 repos en línea al mes. Precios en dólares estadounidenses; a clientes en México se les suma el IVA (16%) al pagar.</span><span class="en">Prices are per computer, with unlimited projects, for businesses and individuals. You can buy several computers in one payment. Billed monthly or yearly with two months free, and you can cancel anytime. The license works up to 14 days offline and you can move it to another computer up to 3 times a month. Includes up to 20 online repos a month. For US firms under the FTC Safeguards Rule (tax preparers, lenders, dealers), our reports help document your security program. Prices in US dollars, plus applicable taxes (16% VAT for customers in Mexico, added at checkout).</span></p>
     </div>
   </section>
@@ -769,7 +827,7 @@ Row Level Security: <span class="hit">OFF</span>
         </details>
         <details>
           <summary><span class="es">Somos varios en el equipo y tenemos muchos proyectos. ¿Cuánto cuesta?</span><span class="en">Several of us use AI and we have many projects. What does it cost?</span></summary>
-          <p><span class="es">Pagas por computadora, no por proyecto: cada computadora revisa todos los proyectos que tenga. Una empresa con 4 computadoras paga 4 × US$22 = US$88 al mes con la licencia, o 4 × US$35 = US$140 al mes con Lo corregimos. Al pagar eliges cuántas computadoras.</span><span class="en">You pay per computer, not per project: each computer checks every project on it. A company with 4 computers pays 4 × US$22 = US$88 a month for the license, or 4 × US$35 = US$140 a month with We fix it. You choose how many computers at checkout.</span></p>
+          <p><span class="es">Pagas por computadora, no por proyecto: cada computadora revisa todos los proyectos que tenga. Una empresa con 4 computadoras paga 4 × US$22 = US$88 al mes con la licencia, o 4 × US$35 = US$140 al mes con Lo corregimos. Al pagar eliges cuántas computadoras. ¿Son 10 o más? <a href="#enterprise">Pide tu precio Enterprise</a>.</span><span class="en">You pay per computer, not per project: each computer checks every project on it. A company with 4 computers pays 4 × US$22 = US$88 a month for the license, or 4 × US$35 = US$140 a month with We fix it. You choose how many computers at checkout. 10 or more? <a href="#enterprise">Get your Enterprise price</a>.</span></p>
         </details>
       </div>
     </div>
@@ -954,6 +1012,49 @@ const LEADS_URL = "https://script.google.com/macros/s/AKfycbxls02LLDI-cUiZXMkarQ
     fetch(LEADS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(lead) }).catch(() => {});
     try { localStorage.setItem("gmc-signed-up", "1"); } catch(e) {}
     showDownload(true);
+  });
+})();
+
+// Enterprise price request (10+ computers). Sent to the license server; if that fails, opens an email instead.
+(function(){
+  const URL_ = "https://guardmycode-licencias.guardmycode.workers.dev/v1/enterprise";
+  const form = document.getElementById("ent-form"), err = document.getElementById("ent-err"), ok = document.getElementById("ent-ok");
+  const isEn = () => document.documentElement.lang === "en";
+  const v = n => (form.elements[n] && form.elements[n].value || "").trim();
+  const fail = (es, en) => { err.textContent = isEn() ? en : es; err.hidden = false; };
+  const syncOptions = () => form.querySelectorAll("option[data-es]").forEach(o => o.textContent = isEn() ? o.dataset.en : o.dataset.es);
+  syncOptions();
+  new MutationObserver(syncOptions).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  function byEmail(d){
+    const lines = [(isEn() ? "Company: " : "Empresa: ") + d.company, (isEn() ? "Name: " : "Nombre: ") + d.name,
+      (isEn() ? "Computers: " : "Computadoras: ") + d.computers, "Plan: " + d.plan, (isEn() ? "Billing: " : "Pago: ") + d.billing,
+      (isEn() ? "Phone: " : "Teléfono: ") + d.phone, "", d.message];
+    location.href = "mailto:contacto@guardmycode.com?subject=" + encodeURIComponent((isEn() ? "Enterprise quote: " : "Cotización Enterprise: ") + d.company) + "&body=" + encodeURIComponent(lines.join("\n"));
+  }
+  function mailFallback(d){
+    fail("No pudimos enviarlo desde aquí. Abrimos tu correo con tus datos: solo dale Enviar.", "We couldn't send it from here. We opened your email with your details: just press Send.");
+    byEmail(d);
+  }
+  form.addEventListener("submit", e => {
+    e.preventDefault(); err.hidden = true;
+    if (!v("name") || !v("company")) return fail("Escribe tu nombre y el de tu empresa.", "Enter your name and company.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return fail("Revisa tu correo.", "Check your email.");
+    const pcs = Math.floor(Number(v("computers")));
+    if (!(pcs >= 10)) return fail("Enterprise es desde 10 computadoras. Para menos, compra arriba y elige cuántas al pagar.", "Enterprise starts at 10 computers. For fewer, buy above and pick how many at checkout.");
+    const d = { name: v("name"), company: v("company"), email: v("email"), phone: v("phone"), computers: pcs,
+      plan: v("plan"), billing: v("billing"), message: v("message"), lang: isEn() ? "en" : "es", website: v("website") };
+    const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
+    const done = () => { form.hidden = true; ok.hidden = false; };
+    // text/plain avoids a CORS preflight; the server reads the JSON body.
+    fetch(URL_, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) })
+      .then(r => r.json()).then(res => {
+        if (res.ok) return done();
+        btn.disabled = false;
+        if (res.error === "computers") return fail("Enterprise es desde 10 computadoras.", "Enterprise starts at 10 computers.");
+        if (res.error === "email") return fail("Revisa tu correo.", "Check your email.");
+        if (res.error === "name") return fail("Escribe tu nombre y el de tu empresa.", "Enter your name and company.");
+        mailFallback(d);
+      }).catch(() => { btn.disabled = false; mailFallback(d); });
   });
 })();
 
