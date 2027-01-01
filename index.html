@@ -197,7 +197,7 @@ pre.snip .hit{color:var(--code-hit);font-weight:600}
 .pillar-head{margin:36px 0 16px;font-size:1.25rem;font-weight:800}
 
 /* Pricing */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;align-items:stretch}
 @media (max-width:900px){.plans{grid-template-columns:1fr}}
 .plan{border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--surface);display:flex;flex-direction:column;gap:14px;min-width:0}
 .plan.feature{border:2px solid var(--accent)}
@@ -678,8 +678,8 @@ Row Level Security: <span class="hit">OFF</span>
         <p class="label"><span class="es">06 · Precios</span><span class="en">06 · Pricing</span></p>
         <div>
           <h2><span class="es">Tú decides cuánto hacemos</span><span class="en">You choose how much we do</span></h2>
-          <p><span class="es">El diagnóstico es gratis. Después, una licencia por computadora con proyectos ilimitados: la de US$22 encuentra los problemas y explica cómo arreglarlos, y la de US$35 además los corrige. Tú autorizas cada cambio.</span><span class="en">The assessment is free. Then, a per-computer license with unlimited projects: the US$22 one finds the problems and explains how to fix them, and the US$35 one also fixes them. You approve every change.</span></p>
-          <p><span class="es">Una herramienta de escaneo te da una lista de pendientes. Con Lo corregimos, los arreglos quedan hechos.</span><span class="en">A scanning tool gives you a to-do list. With We fix it, the fixes get done.</span></p>
+          <p><span class="es">El diagnóstico es gratis. Después, un solo precio por computadora, con proyectos ilimitados y todo incluido: encuentra los problemas, los explica y los corrige. Tú autorizas cada cambio.</span><span class="en">The assessment is free. Then, one price per computer, with unlimited projects and everything included: it finds the problems, explains them and fixes them. You approve every change.</span></p>
+          <p><span class="es">Una herramienta de escaneo te da una lista de pendientes. Con GuardMyCode, los arreglos quedan hechos.</span><span class="en">A scanning tool gives you a to-do list. With GuardMyCode, the fixes get done.</span></p>
         </div>
       </div>
       <div class="plans">
@@ -694,40 +694,24 @@ Row Level Security: <span class="hit">OFF</span>
           </ul>
           <a class="btn btn-ghost" href="#descargar"><span class="es">Descargar gratis</span><span class="en">Download free</span></a>
         </div>
-        <div class="plan">
-          <p class="label"><span class="es">Paso 2 · Licencia GuardMyCode · por computadora</span><span class="en">Step 2 · GuardMyCode License · per computer</span></p>
-          <p class="price"><span class="es">US$22 <small>al mes</small></span><span class="en">US$22 <small>a month</small></span></p>
-          <p><span class="es">Encuentra los problemas y te explica cómo arreglarlos, para que corrijas con tu propio equipo. Proyectos ilimitados en esa computadora. Cancelas cuando quieras.</span><span class="en">Finds the problems and explains how to fix them, so your own team can fix them. Unlimited projects on that computer. Cancel anytime.</span></p>
+        <div class="plan feature">
+          <p class="label"><span class="es">Paso 2 · GuardMyCode · por computadora</span><span class="en">Step 2 · GuardMyCode · per computer</span></p>
+          <p class="price"><span class="es">US$9.95 <small>al mes</small></span><span class="en">US$9.95 <small>a month</small></span></p>
+          <p><span class="es">Todo incluido: encuentra los problemas, te explica cada uno y la app los corrige en tu computadora. Tú autorizas cada paso y todo se puede deshacer. Proyectos ilimitados. Cancelas cuando quieras.</span><span class="en">Everything included: it finds the problems, explains each one and the app fixes them on your computer. You approve each step and everything can be undone. Unlimited projects. Cancel anytime.</span></p>
           <ul>
             <li><span class="es">Todos los hallazgos, con archivo y línea</span><span class="en">Every finding, with file and line</span></li>
             <li><span class="es">Plan de corrección por urgencia</span><span class="en">Fix plan by urgency</span></li>
+            <li><span class="es">Corrección automática con un botón, con respaldo y botón para deshacer</span><span class="en">Automatic fixing with one button, with a backup and an undo button</span></li>
+            <li><span class="es">Reporte de lo corregido, con la calificación final</span><span class="en">Report of what was fixed, with the final grade</span></li>
             <li><span class="es">Proyectos ilimitados en la computadora</span><span class="en">Unlimited projects on the computer</span></li>
             <li><span class="es">Repos en GitHub, GitLab o Bitbucket (hasta 20 al mes)</span><span class="en">Repos on GitHub, GitLab or Bitbucket (up to 20 a month)</span></li>
             <li><span class="es">Versión para Linux incluida</span><span class="en">Linux version included</span></li>
-            <li><span class="es">Vuelve a revisar cuantas veces quieras</span><span class="en">Rescan as often as you like</span></li>
           </ul>
-          <p class="credit"><span class="es">O paga el año: US$220, dos meses gratis.</span><span class="en">Or pay yearly: US$220, two months free.</span></p>
-          <a class="btn btn-primary" data-pay="license" href="#contacto"><span class="es">Comprar · US$22 al mes</span><span class="en">Buy · US$22 a month</span></a>
-          <a class="btn btn-ghost" data-pay="licenseAnnual" href="#contacto" hidden><span class="es">Pagar el año · US$220</span><span class="en">Pay yearly · US$220</span></a>
+          <p class="credit"><span class="es">O paga el año: US$79, ahorras 34%.</span><span class="en">Or pay yearly: US$79, save 34%.</span></p>
+          <a class="btn btn-primary" data-pay="license" href="#contacto"><span class="es">Comprar · US$9.95 al mes</span><span class="en">Buy · US$9.95 a month</span></a>
+          <a class="btn btn-ghost" data-pay="licenseAnnual" href="#contacto" hidden><span class="es">Pagar el año · US$79</span><span class="en">Pay yearly · US$79</span></a>
           <a class="btn btn-ghost" href="#ejemplos"><span class="es">Ver un ejemplo</span><span class="en">See an example</span></a>
-          <p class="pay-note" data-pay-note="license" hidden><span class="es">Al pagar eliges cuántas computadoras. Recibes tu clave de licencia en pantalla y por correo; la pegas en la app en "Mi licencia".</span><span class="en">At checkout you choose how many computers. You get your license key on screen and by email; paste it in the app under "My license".</span></p>
-        </div>
-        <div class="plan feature">
-          <p class="label"><span class="es">Paso 3 · Lo corregimos · por computadora</span><span class="en">Step 3 · We fix it · per computer</span></p>
-          <p class="price"><span class="es">US$35 <small>al mes</small></span><span class="en">US$35 <small>a month</small></span></p>
-          <p><span class="es">Todo lo de la licencia, y además la app lo corrige en tu computadora. Tú autorizas cada paso y todo se puede deshacer.</span><span class="en">Everything in the license, plus the app fixes it on your computer. You approve each step and everything can be undone.</span></p>
-          <ul>
-            <li><span class="es">Todo lo de la licencia</span><span class="en">Everything in the license</span></li>
-            <li><span class="es">Corrección automática con un botón</span><span class="en">Automatic fixing with one button</span></li>
-            <li><span class="es">Actualiza librerías con fallas y copias viejas de tus proyectos</span><span class="en">Updates flawed libraries and stale copies of your projects</span></li>
-            <li><span class="es">Respaldo antes de cada cambio y botón para deshacer</span><span class="en">Backup before every change and an undo button</span></li>
-            <li><span class="es">Reporte de lo corregido, con la calificación final</span><span class="en">Report of what was fixed, with the final grade</span></li>
-          </ul>
-          <p class="credit"><span class="es">O paga el año: US$350, dos meses gratis.</span><span class="en">Or pay yearly: US$350, two months free.</span></p>
-          <p class="credit"><span class="es">¿Ya tienes la licencia? Pasas a Lo corregimos y solo pagas la diferencia.</span><span class="en">Already have the license? Move up to We fix it and pay only the difference.</span></p>
-          <a class="btn btn-primary" data-pay="fix" href="#contacto"><span class="es">Comprar · US$35 al mes</span><span class="en">Buy · US$35 a month</span></a>
-          <a class="btn btn-ghost" data-pay="fixAnnual" href="#contacto" hidden><span class="es">Pagar el año · US$350</span><span class="en">Pay yearly · US$350</span></a>
-          <p class="pay-note" data-pay-note="fix" hidden><span class="es">Al pagar eliges cuántas computadoras. Recibes tu clave de licencia en pantalla y por correo; la pegas en la app en "Mi licencia".</span><span class="en">At checkout you choose how many computers. You get your license key on screen and by email; paste it in the app under "My license".</span></p>
+          <p class="pay-note" data-pay-note="license" hidden><span class="es">Al pagar eliges cuántas computadoras (de 1 a 9). Recibes tu clave de licencia en pantalla y por correo; la pegas en la app en "Mi licencia".</span><span class="en">At checkout you choose how many computers (1 to 9). You get your license key on screen and by email; paste it in the app under "My license".</span></p>
         </div>
       </div>
       <!-- Enterprise: 10+ computers at a quoted price. The form goes to the license server (/v1/enterprise),
@@ -736,7 +720,7 @@ Row Level Security: <span class="hit">OFF</span>
         <div>
           <p class="label"><span class="es">Enterprise · 10 computadoras o más</span><span class="en">Enterprise · 10 computers or more</span></p>
           <p class="price"><span class="es">Precio a tu medida</span><span class="en">Custom price</span></p>
-          <p><span class="es">Para equipos de 10 computadoras o más, con la Licencia o con Lo corregimos. Cuéntanos cuántas son y te mandamos el precio en un día hábil.</span><span class="en">For teams of 10 computers or more, with the License or with We fix it. Tell us how many and we'll send you the price within one business day.</span></p>
+          <p><span class="es">Para equipos de 10 computadoras o más. Cuéntanos cuántas son y te mandamos el precio en un día hábil.</span><span class="en">For teams of 10 computers or more. Tell us how many and we'll send you the price within one business day.</span></p>
           <ul>
             <li><span class="es">Precio por volumen, mensual o anual</span><span class="en">Volume price, monthly or yearly</span></li>
             <li><span class="es">Una liga de pago con tu precio</span><span class="en">One payment link with your price</span></li>
@@ -760,8 +744,7 @@ Row Level Security: <span class="hit">OFF</span>
             <div class="field"><label for="e-plan"><span class="es">Plan</span><span class="en">Plan</span></label>
               <select id="e-plan" name="plan">
                 <option value="unsure" data-es="Aún no sé" data-en="Not sure yet">Aún no sé</option>
-                <option value="license" data-es="Licencia (encuentra y explica)" data-en="License (finds and explains)">Licencia (encuentra y explica)</option>
-                <option value="fix" data-es="Lo corregimos (además corrige)" data-en="We fix it (also fixes)">Lo corregimos (además corrige)</option>
+                <option value="fix" data-es="GuardMyCode (todo incluido)" data-en="GuardMyCode (everything included)">GuardMyCode (todo incluido)</option>
               </select></div>
           </div>
           <div class="two">
@@ -819,7 +802,7 @@ Row Level Security: <span class="hit">OFF</span>
         </details>
         <details>
           <summary><span class="es">¿En qué se diferencia de una herramienta de escaneo?</span><span class="en">How is this different from a scanning tool?</span></summary>
-          <p><span class="es">Las herramientas de escaneo encuentran problemas y tu equipo tiene que entenderlos y corregirlos. Con Lo corregimos, la app hace la corrección por ti, te pide aprobarla y te entrega un reporte de lo corregido. También detectamos librerías maliciosas que roban llaves al instalarse. Además, la revisión corre en tu computadora y todo está en español e inglés, con precio fijo por computadora y proyectos ilimitados.</span><span class="en">Scanning tools find problems and your team has to understand and fix them. With We fix it, the app does the fix for you, asks for your approval and gives you a report of what was fixed. We also catch malicious libraries that steal keys on install. The review also runs on your computer, everything is in English and Spanish, and the price is fixed per computer, with unlimited projects.</span></p>
+          <p><span class="es">Las herramientas de escaneo encuentran problemas y tu equipo tiene que entenderlos y corregirlos. Con GuardMyCode, la app hace la corrección por ti, te pide aprobarla y te entrega un reporte de lo corregido. También detectamos librerías maliciosas que roban llaves al instalarse. Además, la revisión corre en tu computadora y todo está en español e inglés, con precio fijo por computadora y proyectos ilimitados.</span><span class="en">Scanning tools find problems and your team has to understand and fix them. With GuardMyCode, the app does the fix for you, asks for your approval and gives you a report of what was fixed. We also catch malicious libraries that steal keys on install. The review also runs on your computer, everything is in English and Spanish, and the price is fixed per computer, with unlimited projects.</span></p>
         </details>
         <details>
           <summary><span class="es">¿Qué herramientas de IA cubren?</span><span class="en">Which AI tools do you cover?</span></summary>
@@ -827,7 +810,7 @@ Row Level Security: <span class="hit">OFF</span>
         </details>
         <details>
           <summary><span class="es">Somos varios en el equipo y tenemos muchos proyectos. ¿Cuánto cuesta?</span><span class="en">Several of us use AI and we have many projects. What does it cost?</span></summary>
-          <p><span class="es">Pagas por computadora, no por proyecto: cada computadora revisa todos los proyectos que tenga. Una empresa con 4 computadoras paga 4 × US$22 = US$88 al mes con la licencia, o 4 × US$35 = US$140 al mes con Lo corregimos. Al pagar eliges cuántas computadoras. ¿Son 10 o más? <a href="#enterprise">Pide tu precio Enterprise</a>.</span><span class="en">You pay per computer, not per project: each computer checks every project on it. A company with 4 computers pays 4 × US$22 = US$88 a month for the license, or 4 × US$35 = US$140 a month with We fix it. You choose how many computers at checkout. 10 or more? <a href="#enterprise">Get your Enterprise price</a>.</span></p>
+          <p><span class="es">Pagas por computadora, no por proyecto: cada computadora revisa todos los proyectos que tenga. Una empresa con 4 computadoras paga 4 × US$9.95 = US$39.80 al mes, o 4 × US$79 = US$316 al año. Al pagar eliges cuántas computadoras. ¿Son 10 o más? <a href="#enterprise">Pide tu precio Enterprise</a>.</span><span class="en">You pay per computer, not per project: each computer checks every project on it. A company with 4 computers pays 4 × US$9.95 = US$39.80 a month, or 4 × US$79 = US$316 a year. You choose how many computers at checkout. 10 or more? <a href="#enterprise">Get your Enterprise price</a>.</span></p>
         </details>
       </div>
     </div>
