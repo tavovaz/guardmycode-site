@@ -708,19 +708,20 @@ Row Level Security: <span class="hit">OFF</span>
             <li><span class="es">Versión para Linux incluida</span><span class="en">Linux version included</span></li>
           </ul>
           <p class="credit"><span class="es">O paga el año: US$79, ahorras 34%.</span><span class="en">Or pay yearly: US$79, save 34%.</span></p>
+          <p class="credit"><span class="es">Descuento automático por volumen, por computadora: de 10 a 24, US$8.95 al mes o US$69 al año; de 25 a 49, US$7.95 o US$62; de 50 a 99, US$6.95 o US$55.</span><span class="en">Automatic volume discount, per computer: 10 to 24, US$8.95 a month or US$69 a year; 25 to 49, US$7.95 or US$62; 50 to 99, US$6.95 or US$55.</span></p>
           <a class="btn btn-primary" data-pay="license" href="#contacto"><span class="es">Comprar · US$9.95 al mes</span><span class="en">Buy · US$9.95 a month</span></a>
           <a class="btn btn-ghost" data-pay="licenseAnnual" href="#contacto" hidden><span class="es">Pagar el año · US$79</span><span class="en">Pay yearly · US$79</span></a>
           <a class="btn btn-ghost" href="#ejemplos"><span class="es">Ver un ejemplo</span><span class="en">See an example</span></a>
-          <p class="pay-note" data-pay-note="license" hidden><span class="es">Al pagar eliges cuántas computadoras (de 1 a 9). Recibes tu clave de licencia en pantalla y por correo; la pegas en la app en "Mi licencia".</span><span class="en">At checkout you choose how many computers (1 to 9). You get your license key on screen and by email; paste it in the app under "My license".</span></p>
+          <p class="pay-note" data-pay-note="license" hidden><span class="es">Al pagar eliges cuántas computadoras (de 1 a 99) y el descuento por volumen se aplica solo. Recibes tu clave de licencia en pantalla y por correo; la pegas en la app en "Mi licencia".</span><span class="en">At checkout you choose how many computers (1 to 99) and the volume discount applies by itself. You get your license key on screen and by email; paste it in the app under "My license".</span></p>
         </div>
       </div>
-      <!-- Enterprise: 10+ computers at a quoted price. The form goes to the license server (/v1/enterprise),
+      <!-- Enterprise: 100+ computers at a quoted price (1-99 buy above, volume discount is automatic in Stripe). The form goes to the license server (/v1/enterprise),
            which emails us (reply goes to the customer) and sends the customer a "we got it". If it fails, email. -->
       <div class="ent" id="enterprise">
         <div>
-          <p class="label"><span class="es">Enterprise · 10 computadoras o más</span><span class="en">Enterprise · 10 computers or more</span></p>
+          <p class="label"><span class="es">Enterprise · 100 computadoras o más</span><span class="en">Enterprise · 100 computers or more</span></p>
           <p class="price"><span class="es">Precio a tu medida</span><span class="en">Custom price</span></p>
-          <p><span class="es">Para equipos de 10 computadoras o más. Cuéntanos cuántas son y te mandamos el precio en un día hábil.</span><span class="en">For teams of 10 computers or more. Tell us how many and we'll send you the price within one business day.</span></p>
+          <p><span class="es">Para equipos de 100 computadoras o más (de 1 a 99 compras arriba con el descuento por volumen). Cuéntanos cuántas son y te mandamos el precio en un día hábil.</span><span class="en">For teams of 100 computers or more (1 to 99 buy above with the volume discount). Tell us how many and we'll send you the price within one business day.</span></p>
           <ul>
             <li><span class="es">Precio por volumen, mensual o anual</span><span class="en">Volume price, monthly or yearly</span></li>
             <li><span class="es">Una liga de pago con tu precio</span><span class="en">One payment link with your price</span></li>
@@ -740,7 +741,7 @@ Row Level Security: <span class="hit">OFF</span>
             <div class="field"><label for="e-phone"><span class="es">WhatsApp / teléfono (opcional)</span><span class="en">WhatsApp / phone (optional)</span></label><input id="e-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+52 …"></div>
           </div>
           <div class="two">
-            <div class="field"><label for="e-pcs"><span class="es">¿Cuántas computadoras?</span><span class="en">How many computers?</span></label><input id="e-pcs" name="computers" type="number" min="10" step="1" inputmode="numeric" required></div>
+            <div class="field"><label for="e-pcs"><span class="es">¿Cuántas computadoras?</span><span class="en">How many computers?</span></label><input id="e-pcs" name="computers" type="number" min="100" step="1" inputmode="numeric" required></div>
             <div class="field"><label for="e-plan"><span class="es">Plan</span><span class="en">Plan</span></label>
               <select id="e-plan" name="plan">
                 <option value="unsure" data-es="Aún no sé" data-en="Not sure yet">Aún no sé</option>
@@ -810,7 +811,7 @@ Row Level Security: <span class="hit">OFF</span>
         </details>
         <details>
           <summary><span class="es">Somos varios en el equipo y tenemos muchos proyectos. ¿Cuánto cuesta?</span><span class="en">Several of us use AI and we have many projects. What does it cost?</span></summary>
-          <p><span class="es">Pagas por computadora, no por proyecto: cada computadora revisa todos los proyectos que tenga. Una empresa con 4 computadoras paga 4 × US$9.95 = US$39.80 al mes, o 4 × US$79 = US$316 al año. Al pagar eliges cuántas computadoras. ¿Son 10 o más? <a href="#enterprise">Pide tu precio Enterprise</a>.</span><span class="en">You pay per computer, not per project: each computer checks every project on it. A company with 4 computers pays 4 × US$9.95 = US$39.80 a month, or 4 × US$79 = US$316 a year. You choose how many computers at checkout. 10 or more? <a href="#enterprise">Get your Enterprise price</a>.</span></p>
+          <p><span class="es">Pagas por computadora, no por proyecto: cada computadora revisa todos los proyectos que tenga. Una empresa con 4 computadoras paga 4 × US$9.95 = US$39.80 al mes, o 4 × US$79 = US$316 al año. Al pagar eliges cuántas computadoras. De 10 computadoras en adelante el precio por computadora baja solo (hasta US$6.95 al mes). ¿Son 100 o más? <a href="#enterprise">Pide tu precio Enterprise</a>.</span><span class="en">You pay per computer, not per project: each computer checks every project on it. A company with 4 computers pays 4 × US$9.95 = US$39.80 a month, or 4 × US$79 = US$316 a year. You choose how many computers at checkout. From 10 computers the price per computer drops by itself (down to US$6.95 a month). 100 or more? <a href="#enterprise">Get your Enterprise price</a>.</span></p>
         </details>
       </div>
     </div>
@@ -943,10 +944,10 @@ Row Level Security: <span class="hit">OFF</span>
 // Stripe Payment Links. These are public checkout URLs (no keys, nothing secret).
 // Paste each link from Stripe here. While a link is empty, its button keeps the old behavior.
 const PAY_LINKS = {
-  license: "https://buy.stripe.com/eVqbIV0k052GabEe3FejK0d",       // GuardMyCode, US$9.95 a month per computer (1-9).
-  licenseAnnual: "https://buy.stripe.com/6oU14hgiY9iWgA25x9ejK0e", // GuardMyCode, US$79 a year per computer (1-9).
-  fix: "https://buy.stripe.com/eVqbIV0k052GabEe3FejK0d",           // Old plan name kept as alias: same US$9.95 link.
-  fixAnnual: "https://buy.stripe.com/6oU14hgiY9iWgA25x9ejK0e"      // Old plan name kept as alias: same US$79 link.
+  license: "https://buy.stripe.com/3cI9AN4Agcv81F8f7JejK0f",       // GuardMyCode monthly, volume price: US$9.95 (1-9), 8.95 (10-24), 7.95 (25-49), 6.95 (50-99).
+  licenseAnnual: "https://buy.stripe.com/dRmeV76Io7aO97A7FhejK0g", // GuardMyCode yearly, volume price: US$79 (1-9), 69 (10-24), 62 (25-49), 55 (50-99).
+  fix: "https://buy.stripe.com/3cI9AN4Agcv81F8f7JejK0f",           // Old plan name kept as alias: same US$9.95 link.
+  fixAnnual: "https://buy.stripe.com/dRmeV76Io7aO97A7FhejK0g"      // Old plan name kept as alias: same US$79 link.
 };
 document.querySelectorAll("[data-pay]").forEach(a => {
   const key = a.dataset.pay, url = PAY_LINKS[key] || "";
@@ -996,7 +997,7 @@ const LEADS_URL = "https://script.google.com/macros/s/AKfycbxls02LLDI-cUiZXMkarQ
   });
 })();
 
-// Enterprise price request (10+ computers). Sent to the license server; if that fails, opens an email instead.
+// Enterprise price request (100+ computers). Sent to the license server; if that fails, opens an email instead.
 (function(){
   const URL_ = "https://guardmycode-licencias.guardmycode.workers.dev/v1/enterprise";
   const form = document.getElementById("ent-form"), err = document.getElementById("ent-err"), ok = document.getElementById("ent-ok");
@@ -1021,7 +1022,7 @@ const LEADS_URL = "https://script.google.com/macros/s/AKfycbxls02LLDI-cUiZXMkarQ
     if (!v("name") || !v("company")) return fail("Escribe tu nombre y el de tu empresa.", "Enter your name and company.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return fail("Revisa tu correo.", "Check your email.");
     const pcs = Math.floor(Number(v("computers")));
-    if (!(pcs >= 10)) return fail("Enterprise es desde 10 computadoras. Para menos, compra arriba y elige cuántas al pagar.", "Enterprise starts at 10 computers. For fewer, buy above and pick how many at checkout.");
+    if (!(pcs >= 100)) return fail("Enterprise es desde 100 computadoras. Para menos, compra arriba y elige cuántas al pagar: el descuento por volumen se aplica solo.", "Enterprise starts at 100 computers. For fewer, buy above and pick how many at checkout: the volume discount applies by itself.");
     const d = { name: v("name"), company: v("company"), email: v("email"), phone: v("phone"), computers: pcs,
       plan: v("plan"), billing: v("billing"), message: v("message"), lang: isEn() ? "en" : "es", website: v("website") };
     const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
